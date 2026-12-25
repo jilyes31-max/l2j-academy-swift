@@ -7,17 +7,18 @@ workflows:
     scripts:
       - name: Generate app icon
         script: |
-          mkdir -p L2JAcademySwift/Assets.xcassets/AppIcon.appiconset
-          base64 -D -i assets/app-icon.b64 -o L2JAcademySwift/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          mkdir -p L2JAcademy/Assets.xcassets/AppIcon.appiconset
+          base64 -D -i assets-b64/AppIcon-1024.png.b64 -o L2JAcademy/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
       - name: Build unsigned app
         script: |
-          xcodebuild -project L2JAcademySwift.xcodeproj -scheme L2JAcademySwift -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          xcodebuild -project L2JAcademy.xcodeproj -scheme L2JAcademy -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
       - name: Package unsigned IPA
         script: |
-          APP_PATH="build/Build/Products/Release-iphoneos/L2JAcademySwift.app"
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
           rm -rf Payload L2J-Academy-Swift-unsigned.ipa
-          mkdir -p Payload
+          mkdir Payload
           cp -R "$APP_PATH" Payload/
-          zip -r L2J-Academy-Swift-unsigned.ipa Payload
+          zip -r -q L2J-Academy-Swift-unsigned.ipa Payload
+          ls -lh L2J-Academy-Swift-unsigned.ipa
     artifacts:
       - L2J-Academy-Swift-unsigned.ipa
