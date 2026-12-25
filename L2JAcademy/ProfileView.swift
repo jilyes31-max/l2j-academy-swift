@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ProfileView: View {
     @EnvironmentObject private var store: ProgressStore
+    @ObservedObject private var reminders = ReminderManager.shared
     @State private var confirmReset = false
 
     var body: some View {
@@ -23,6 +24,7 @@ struct ProfileView: View {
                     statsCard
                     levelCard
                     progressCard
+                    remindersCard
                     settingsCard
                 }
                 .padding(20)
@@ -88,6 +90,48 @@ struct ProfileView: View {
                     Text("\(Int(store.progress(of: subject) * 100)) %")
                         .font(.caption).foregroundStyle(.secondary).monospacedDigit()
                         .frame(width: 44, alignment: .trailing)
+                }
+            }
+        }
+        .padding(16)
+        .glassCard()
+    }
+
+    private var remindersCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 10) {
+                Image(systemName: "bell.badge.fill").font(.title3)
+                Text("Rappels de révision").font(.headline)
+            }
+            Toggle("Notifications", isOn: Binding(
+                get: { reminders.enabled },
+                set: { reminders.enabled = $0; store.refreshReminders() }
+            ))
+            .tint(.primary)
+            if reminders.enabled {
+                Divider()
+                DatePicker("Rappel quotidien", selection: Binding(
+                    get: { reminders.dailyTime },
+                    set: { reminders.dailyTime = $0; store.refreshReminders() }
+                ), displayedComponents: .hourAndMinute)
+                Divider()
+                Toggle("Protège ta série à 20 h 30", isOn: Binding(
+                    get: { reminders.streakSaver },
+                    set: { reminders.streakSaver = $0; store.refreshReminders() }
+                ))
+                .tint(.primary)
+                Divider()
+                Toggle("Échéances (contrôle, IPSSI, Parcoursup…)", isOn: Binding(
+                    get: { reminders.deadlines },
+                    set: { reminders.deadlines = $0; store.refreshReminders() }
+                ))
+                .tint(.primary)
+                if reminders.authorization == .denied {
+                    Text("Notifications refusées : Réglages iPhone > L2J Academy > Notifications, puis autorise.")
+                        .font(.caption).foregroundStyle(.secondary)
+                } else {
+                    Text("Le rappel du soir saute tout seul les jours où tu as déjà révisé.")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
             }
         }

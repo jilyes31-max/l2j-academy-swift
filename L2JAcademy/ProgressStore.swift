@@ -79,6 +79,18 @@ final class ProgressStore: ObservableObject {
 
     func setLightMode(_ light: Bool) { state.lightMode = light }
 
+    /// Vrai si L2J a déjà révisé aujourd'hui (série du jour validée).
+    var revisedToday: Bool { state.lastDay == Self.dayKey() }
+
+    /// Reprogramme les rappels avec la prochaine leçon et la série actuelles.
+    func refreshReminders() {
+        ReminderManager.shared.refresh(
+            nextSubject: nextLesson?.subject.nom,
+            nextLesson: nextLesson?.lesson.titre,
+            streak: state.streak,
+            revisedToday: revisedToday)
+    }
+
     func reset() {
         let light = state.lightMode
         state = State()
@@ -111,6 +123,8 @@ final class ProgressStore: ObservableObject {
         state.streak = (state.lastDay == Self.dayKey(offset: -1)) ? state.streak + 1 : 1
         state.bestStreak = max(state.bestStreak, state.streak)
         state.lastDay = today
+        // Révision du jour faite : le rappel « protège ta série » de ce soir saute.
+        refreshReminders()
     }
 
     private func save() {
