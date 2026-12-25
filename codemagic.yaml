@@ -1,0 +1,23 @@
+workflows:
+  ios-unsigned:
+    name: iOS unsigned IPA
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Generate app icon
+        script: |
+          mkdir -p L2JAcademySwift/Assets.xcassets/AppIcon.appiconset
+          base64 -D -i assets/app-icon.b64 -o L2JAcademySwift/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+      - name: Build unsigned app
+        script: |
+          xcodebuild -project L2JAcademySwift.xcodeproj -scheme L2JAcademySwift -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package unsigned IPA
+        script: |
+          APP_PATH="build/Build/Products/Release-iphoneos/L2JAcademySwift.app"
+          rm -rf Payload L2J-Academy-Swift-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r L2J-Academy-Swift-unsigned.ipa Payload
+    artifacts:
+      - L2J-Academy-Swift-unsigned.ipa
