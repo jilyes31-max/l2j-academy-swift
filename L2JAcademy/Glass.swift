@@ -8,7 +8,7 @@ struct GlassCard: ViewModifier {
     var interactive: Bool = false
 
     @ViewBuilder
-    func body(content: Content) -> some View {
+    func body(content: GlassCard.Content) -> some View {
         #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
             if interactive {
@@ -24,7 +24,7 @@ struct GlassCard: ViewModifier {
         #endif
     }
 
-    private func fallback(_ content: Content) -> some View {
+    private func fallback(_ content: GlassCard.Content) -> some View {
         content
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius))
             .overlay(
