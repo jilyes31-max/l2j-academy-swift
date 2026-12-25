@@ -1,0 +1,62 @@
+import SwiftUI
+
+/// Liquid Glass natif iOS 26 (`glassEffect`) quand il est disponible,
+/// sinon verre dépoli classique (`.ultraThinMaterial`).
+/// Noir et blanc uniquement, aucune couleur.
+struct GlassCard: ViewModifier {
+    var cornerRadius: CGFloat = 24
+    var interactive: Bool = false
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *) {
+            if interactive {
+                content.glassEffect(.regular.interactive(), in: .rect(cornerRadius: cornerRadius))
+            } else {
+                content.glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
+            }
+        } else {
+            fallback(content)
+        }
+        #else
+        fallback(content)
+        #endif
+    }
+
+    private func fallback(_ content: Content) -> some View {
+        content
+            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius))
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius)
+                    .strokeBorder(Color.primary.opacity(0.18), lineWidth: 0.5)
+            )
+    }
+}
+
+extension View {
+    func glassCard(cornerRadius: CGFloat = 24, interactive: Bool = false) -> some View {
+        modifier(GlassCard(cornerRadius: cornerRadius, interactive: interactive))
+    }
+}
+
+/// Petit bouton rond verre lune/soleil, en haut à droite.
+struct ThemeButton: View {
+    @EnvironmentObject private var store: ProgressStore
+
+    var body: some View {
+        Button {
+            withAnimation(.spring(duration: 0.35)) {
+                store.setLightMode(!store.state.lightMode)
+            }
+        } label: {
+            Image(systemName: store.state.lightMode ? "moon.fill" : "sun.max.fill")
+                .font(.system(size: 17, weight: .semibold))
+                .frame(width: 40, height: 40)
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .glassCard(cornerRadius: 20, interactive: true)
+        .accessibilityLabel(store.state.lightMode ? "Passer en mode sombre" : "Passer en mode clair")
+    }
+}

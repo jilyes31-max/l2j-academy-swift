@@ -1,0 +1,2748 @@
+[
+ {
+  "id": "fr",
+  "nom": "Français",
+  "icone": "🇫🇷",
+  "lecons": [
+   {
+    "id": "fr-0",
+    "titre": "Construire un argument",
+    "points": [
+     "La thèse est l'avis que tu défends.",
+     "L'argument est la raison qui soutient la thèse.",
+     "L'exemple prouve l'argument avec un fait précis.",
+     "Relie tes idées : d'abord, de plus, cependant, donc."
+    ],
+    "cards": [
+     {
+      "id": "fr-0-c0",
+      "recto": "Qu'est-ce qu'une thèse ?",
+      "verso": "L'avis que l'on défend"
+     },
+     {
+      "id": "fr-0-c1",
+      "recto": "Rôle d'un exemple ?",
+      "verso": "Prouver l'argument avec un fait précis"
+     },
+     {
+      "id": "fr-0-c2",
+      "recto": "Un connecteur d'opposition ?",
+      "verso": "Cependant"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "fr-0-q0",
+      "question": "« Le sport est bon pour les jeunes. » C'est :",
+      "bonneReponse": "Une thèse",
+      "mauvaisesReponses": [
+       "Un exemple",
+       "Un connecteur"
+      ],
+      "explication": "C'est un avis à défendre. Il manque encore la raison et la preuve."
+     },
+     {
+      "id": "fr-0-q1",
+      "question": "Quel mot exprime une opposition ?",
+      "bonneReponse": "Cependant",
+      "mauvaisesReponses": [
+       "De plus",
+       "Donc"
+      ],
+      "explication": "« De plus » ajoute, « donc » conclut."
+     },
+     {
+      "id": "fr-0-q2",
+      "question": "Que faut-il après un argument ?",
+      "bonneReponse": "Un exemple",
+      "mauvaisesReponses": [
+       "Une nouvelle thèse",
+       "Un titre"
+      ],
+      "explication": "Sans exemple, ton argument reste une affirmation."
+     }
+    ]
+   },
+   {
+    "id": "fr-1",
+    "titre": "Les figures de style",
+    "points": [
+     "La comparaison rapproche deux éléments avec un outil : comme, tel que, semblable à.",
+     "La métaphore rapproche deux éléments sans outil de comparaison.",
+     "La personnification donne un comportement humain à une chose ou à un animal.",
+     "L'hyperbole exagère pour frapper le lecteur.",
+     "Au bac : nomme la figure, cite le texte, puis explique l'effet produit."
+    ],
+    "cards": [
+     {
+      "id": "fr-1-c0",
+      "recto": "Comparaison ou métaphore : qu'est-ce qui change ?",
+      "verso": "La comparaison a un outil (comme, tel que)"
+     },
+     {
+      "id": "fr-1-c1",
+      "recto": "Qu'est-ce qu'une hyperbole ?",
+      "verso": "Une exagération"
+     },
+     {
+      "id": "fr-1-c2",
+      "recto": "Qu'est-ce qu'une personnification ?",
+      "verso": "Donner un comportement humain à une chose ou un animal"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "fr-1-q0",
+      "question": "« Le vent hurlait sa colère. » C'est :",
+      "bonneReponse": "Une personnification",
+      "mauvaisesReponses": [
+       "Une comparaison",
+       "Une énumération"
+      ],
+      "explication": "Le vent agit comme une personne, et aucun outil de comparaison n'apparaît."
+     },
+     {
+      "id": "fr-1-q1",
+      "question": "« Il est fort comme un lion. » C'est :",
+      "bonneReponse": "Une comparaison",
+      "mauvaisesReponses": [
+       "Une métaphore",
+       "Une personnification"
+      ],
+      "explication": "Le mot « comme » est l'outil de comparaison."
+     },
+     {
+      "id": "fr-1-q2",
+      "question": "« Je meurs de faim. » C'est :",
+      "bonneReponse": "Une hyperbole",
+      "mauvaisesReponses": [
+       "Une antithèse",
+       "Une comparaison"
+      ],
+      "explication": "La faim est volontairement exagérée."
+     }
+    ]
+   },
+   {
+    "id": "fr-2",
+    "titre": "Rédiger un texte argumenté",
+    "points": [
+     "L'introduction présente le sujet, pose la question et annonce le plan.",
+     "Le développement compte un paragraphe par idée principale.",
+     "Un paragraphe : argument, explication, exemple.",
+     "La conclusion répond à la question posée au début.",
+     "Relis-toi à la fin : accords, ponctuation, majuscules."
+    ],
+    "cards": [
+     {
+      "id": "fr-2-c0",
+      "recto": "Les trois parties d'un devoir ?",
+      "verso": "Introduction, développement, conclusion"
+     },
+     {
+      "id": "fr-2-c1",
+      "recto": "Contenu d'un paragraphe ?",
+      "verso": "Argument, explication, exemple"
+     },
+     {
+      "id": "fr-2-c2",
+      "recto": "Rôle de la conclusion ?",
+      "verso": "Répondre à la question posée"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "fr-2-q0",
+      "question": "Où annonce-t-on le plan ?",
+      "bonneReponse": "Dans l'introduction",
+      "mauvaisesReponses": [
+       "Dans la conclusion",
+       "Dans le dernier exemple"
+      ],
+      "explication": "Le lecteur doit connaître le chemin avant de le suivre."
+     },
+     {
+      "id": "fr-2-q1",
+      "question": "Combien d'idées principales par paragraphe ?",
+      "bonneReponse": "Une seule",
+      "mauvaisesReponses": [
+       "Trois au minimum",
+       "Autant que possible"
+      ],
+      "explication": "Mélanger les idées rend le raisonnement confus."
+     },
+     {
+      "id": "fr-2-q2",
+      "question": "La conclusion doit surtout :",
+      "bonneReponse": "Répondre à la question",
+      "mauvaisesReponses": [
+       "Ouvrir un nouveau débat long",
+       "Recopier l'introduction"
+      ],
+      "explication": "Sans réponse claire, le devoir reste inachevé."
+     }
+    ]
+   },
+   {
+    "id": "fr-3",
+    "titre": "Les registres littéraires",
+    "points": [
+     "Le registre est l'effet que le texte cherche à produire sur le lecteur.",
+     "Comique : faire rire ou sourire.",
+     "Tragique : montrer un destin auquel on ne peut pas échapper.",
+     "Lyrique : exprimer des sentiments personnels, souvent avec « je ».",
+     "Polémique : attaquer vivement une idée ou une personne."
+    ],
+    "cards": [
+     {
+      "id": "fr-3-c0",
+      "recto": "Registre qui exprime les sentiments ?",
+      "verso": "Lyrique"
+     },
+     {
+      "id": "fr-3-c1",
+      "recto": "Registre du destin inévitable ?",
+      "verso": "Tragique"
+     },
+     {
+      "id": "fr-3-c2",
+      "recto": "Registre de l'attaque vive ?",
+      "verso": "Polémique"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "fr-3-q0",
+      "question": "Un texte où « je » confie son chagrin d'amour est surtout :",
+      "bonneReponse": "Lyrique",
+      "mauvaisesReponses": [
+       "Comique",
+       "Polémique"
+      ],
+      "explication": "Il exprime une émotion personnelle."
+     },
+     {
+      "id": "fr-3-q1",
+      "question": "Un héros condamné quoi qu'il fasse relève du registre :",
+      "bonneReponse": "Tragique",
+      "mauvaisesReponses": [
+       "Lyrique",
+       "Comique"
+      ],
+      "explication": "L'issue est inévitable : c'est la marque du tragique."
+     },
+     {
+      "id": "fr-3-q2",
+      "question": "Un texte qui attaque violemment une opinion est :",
+      "bonneReponse": "Polémique",
+      "mauvaisesReponses": [
+       "Lyrique",
+       "Tragique"
+      ],
+      "explication": "La polémique, c'est le combat d'idées."
+     }
+    ]
+   },
+   {
+    "id": "fr-4",
+    "titre": "L'introduction et la conclusion",
+    "points": [
+     "L'introduction accroche le lecteur, présente le sujet, puis annonce ton plan.",
+     "Pose une problématique : la question à laquelle ton texte va répondre.",
+     "La conclusion résume ta réponse en deux ou trois phrases, sans idée nouvelle.",
+     "Termine par une ouverture : une question ou un lien avec l'actualité."
+    ],
+    "cards": [
+     {
+      "id": "fr-4-c0",
+      "recto": "Que contient une introduction ?",
+      "verso": "Une accroche, le sujet et l'annonce du plan"
+     },
+     {
+      "id": "fr-4-c1",
+      "recto": "Qu'est-ce qu'une problématique ?",
+      "verso": "La question à laquelle le texte répond"
+     },
+     {
+      "id": "fr-4-c2",
+      "recto": "Peut-on ajouter une idée nouvelle en conclusion ?",
+      "verso": "Non, on résume seulement"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "fr-4-q0",
+      "question": "Dans une introduction, on annonce :",
+      "bonneReponse": "Le plan du texte",
+      "mauvaisesReponses": [
+       "La conclusion",
+       "Les exemples"
+      ],
+      "explication": "Le lecteur doit savoir où tu vas."
+     },
+     {
+      "id": "fr-4-q1",
+      "question": "La problématique, c'est :",
+      "bonneReponse": "La question du sujet",
+      "mauvaisesReponses": [
+       "Le titre du texte",
+       "Un exemple précis"
+      ],
+      "explication": "Ton développement y répond partie par partie."
+     },
+     {
+      "id": "fr-4-q2",
+      "question": "En conclusion, il faut éviter :",
+      "bonneReponse": "Une idée nouvelle",
+      "mauvaisesReponses": [
+       "Un résumé",
+       "Une ouverture"
+      ],
+      "explication": "Une idée nouvelle n'a pas été développée : elle affaiblit la fin."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ma",
+  "nom": "Maths",
+  "icone": "🧮",
+  "lecons": [
+   {
+    "id": "ma-0",
+    "titre": "Les suites géométriques",
+    "points": [
+     "On passe d'un terme au suivant en multipliant par la raison q.",
+     "Formule : uₙ = u₀ × qⁿ.",
+     "Une hausse de 5 % revient à multiplier par 1,05.",
+     "Avec u₀ > 0 : si q > 1 la suite croît, si 0 < q < 1 elle décroît."
+    ],
+    "cards": [
+     {
+      "id": "ma-0-c0",
+      "recto": "Formule de uₙ ?",
+      "verso": "uₙ = u₀ × qⁿ"
+     },
+     {
+      "id": "ma-0-c1",
+      "recto": "Coefficient d'une hausse de 5 % ?",
+      "verso": "1,05"
+     },
+     {
+      "id": "ma-0-c2",
+      "recto": "Coefficient d'une baisse de 20 % ?",
+      "verso": "0,80"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ma-0-q0",
+      "question": "u₀ = 3 et q = 2. Que vaut u₃ ?",
+      "bonneReponse": "24",
+      "mauvaisesReponses": [
+       "18",
+       "9"
+      ],
+      "explication": "3 × 2³ = 3 × 8 = 24. 9, c'est ajouter au lieu de multiplier."
+     },
+     {
+      "id": "ma-0-q1",
+      "question": "Baisse de 10 % : on multiplie par",
+      "bonneReponse": "0,9",
+      "mauvaisesReponses": [
+       "1,1",
+       "0,1"
+      ],
+      "explication": "1 − 0,10 = 0,9. Multiplier par 0,1 enlève 90 %."
+     },
+     {
+      "id": "ma-0-q2",
+      "question": "u₀ = 100, q = 1,05. u₁ = ?",
+      "bonneReponse": "105",
+      "mauvaisesReponses": [
+       "150",
+       "100,05"
+      ],
+      "explication": "100 × 1,05 = 105."
+     }
+    ]
+   },
+   {
+    "id": "ma-1",
+    "titre": "Les probabilités",
+    "points": [
+     "Une probabilité est toujours comprise entre 0 et 1.",
+     "Événement contraire : P(non A) = 1 − P(A).",
+     "Union : P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+     "Probabilité de B sachant A : P(A ∩ B) ÷ P(A), avec P(A) non nulle.",
+     "Exemple : avec un dé équilibré, P(obtenir un nombre pair) = 3/6 = 0,5."
+    ],
+    "cards": [
+     {
+      "id": "ma-1-c0",
+      "recto": "P(non A) ?",
+      "verso": "1 − P(A)"
+     },
+     {
+      "id": "ma-1-c1",
+      "recto": "P(A ∪ B) ?",
+      "verso": "P(A) + P(B) − P(A ∩ B)"
+     },
+     {
+      "id": "ma-1-c2",
+      "recto": "P de B sachant A ?",
+      "verso": "P(A ∩ B) ÷ P(A)"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ma-1-q0",
+      "question": "P(A) = 0,3. P(non A) = ?",
+      "bonneReponse": "0,7",
+      "mauvaisesReponses": [
+       "0,3",
+       "1,3"
+      ],
+      "explication": "1 − 0,3 = 0,7. Une probabilité ne dépasse jamais 1."
+     },
+     {
+      "id": "ma-1-q1",
+      "question": "P(A) = 0,5 ; P(B) = 0,4 ; P(A ∩ B) = 0,2. P(A ∪ B) = ?",
+      "bonneReponse": "0,7",
+      "mauvaisesReponses": [
+       "0,9",
+       "1,1"
+      ],
+      "explication": "0,5 + 0,4 − 0,2 = 0,7. Sans retirer l'intersection, on la compte deux fois."
+     },
+     {
+      "id": "ma-1-q2",
+      "question": "P(A) = 0,5 et P(A ∩ B) = 0,2. P de B sachant A ?",
+      "bonneReponse": "0,4",
+      "mauvaisesReponses": [
+       "0,1",
+       "0,7"
+      ],
+      "explication": "0,2 ÷ 0,5 = 0,4. On divise, on ne multiplie pas."
+     }
+    ]
+   },
+   {
+    "id": "ma-2",
+    "titre": "La dérivée et les variations",
+    "points": [
+     "La dérivée d'une constante vaut 0.",
+     "(x)' = 1 ; (x²)' = 2x ; (x³)' = 3x².",
+     "On dérive une somme terme par terme : (3x² + 5x)' = 6x + 5.",
+     "Si f'(x) > 0 sur un intervalle, f y est croissante.",
+     "Si f'(x) < 0 sur un intervalle, f y est décroissante."
+    ],
+    "cards": [
+     {
+      "id": "ma-2-c0",
+      "recto": "Dérivée de x² ?",
+      "verso": "2x"
+     },
+     {
+      "id": "ma-2-c1",
+      "recto": "Dérivée de x³ ?",
+      "verso": "3x²"
+     },
+     {
+      "id": "ma-2-c2",
+      "recto": "Si f' est négative, f est…",
+      "verso": "décroissante"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ma-2-q0",
+      "question": "f(x) = 4x² + 3x − 7. f'(x) = ?",
+      "bonneReponse": "8x + 3",
+      "mauvaisesReponses": [
+       "8x − 4",
+       "4x + 3"
+      ],
+      "explication": "4x² donne 8x, 3x donne 3, et la constante disparaît."
+     },
+     {
+      "id": "ma-2-q1",
+      "question": "Sur un intervalle, f'(x) > 0. Alors f est :",
+      "bonneReponse": "Croissante",
+      "mauvaisesReponses": [
+       "Décroissante",
+       "Constante"
+      ],
+      "explication": "Dérivée positive : la fonction monte."
+     },
+     {
+      "id": "ma-2-q2",
+      "question": "f(x) = x² − 6x. f'(x) = 0 quand x vaut :",
+      "bonneReponse": "3",
+      "mauvaisesReponses": [
+       "6",
+       "−3"
+      ],
+      "explication": "f'(x) = 2x − 6, donc 2x = 6 et x = 3."
+     }
+    ]
+   },
+   {
+    "id": "ma-3",
+    "titre": "Le logarithme décimal",
+    "points": [
+     "log est défini uniquement pour les nombres strictement positifs.",
+     "log 1 = 0 et log 10 = 1.",
+     "log(10ⁿ) = n.",
+     "log(a × b) = log a + log b ; log(aⁿ) = n × log a.",
+     "Pour résoudre qˣ = k (q > 0, q ≠ 1, k > 0) : x = log k ÷ log q."
+    ],
+    "cards": [
+     {
+      "id": "ma-3-c0",
+      "recto": "log 10 ?",
+      "verso": "1"
+     },
+     {
+      "id": "ma-3-c1",
+      "recto": "log(a × b) ?",
+      "verso": "log a + log b"
+     },
+     {
+      "id": "ma-3-c2",
+      "recto": "Solution de qˣ = k ?",
+      "verso": "x = log k ÷ log q"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ma-3-q0",
+      "question": "log 1 000 = ?",
+      "bonneReponse": "3",
+      "mauvaisesReponses": [
+       "100",
+       "4"
+      ],
+      "explication": "1 000 = 10³, donc le logarithme vaut 3."
+     },
+     {
+      "id": "ma-3-q1",
+      "question": "log(a × b) est égal à :",
+      "bonneReponse": "log a + log b",
+      "mauvaisesReponses": [
+       "log a × log b",
+       "log a − log b"
+      ],
+      "explication": "Le logarithme transforme un produit en somme."
+     },
+     {
+      "id": "ma-3-q2",
+      "question": "La solution de 2ˣ = 8 est :",
+      "bonneReponse": "3",
+      "mauvaisesReponses": [
+       "4",
+       "6"
+      ],
+      "explication": "log 8 ÷ log 2 = 3, car 2³ = 8."
+     }
+    ]
+   },
+   {
+    "id": "ma-4",
+    "titre": "Pourcentages et évolutions",
+    "points": [
+     "Augmenter de 20 % revient à multiplier par 1,20. Diminuer de 20 % : multiplier par 0,80.",
+     "Coefficient multiplicateur = 1 + taux/100 pour une hausse, 1 − taux/100 pour une baisse.",
+     "Pour retrouver le prix de départ, divise par le coefficient, ne soustrais pas le pourcentage.",
+     "Deux évolutions successives se multiplient : +10 % puis +10 % donnent +21 %, pas +20 %."
+    ],
+    "cards": [
+     {
+      "id": "ma-4-c0",
+      "recto": "Augmenter de 30 %, c'est multiplier par :",
+      "verso": "1,30"
+     },
+     {
+      "id": "ma-4-c1",
+      "recto": "Diminuer de 15 %, c'est multiplier par :",
+      "verso": "0,85"
+     },
+     {
+      "id": "ma-4-c2",
+      "recto": "+10 % puis +10 % donnent au total :",
+      "verso": "+21 %"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ma-4-q0",
+      "question": "Un prix de 50 € augmente de 20 %. Nouveau prix :",
+      "bonneReponse": "60 €",
+      "mauvaisesReponses": [
+       "70 €",
+       "52 €"
+      ],
+      "explication": "50 × 1,20 = 60."
+     },
+     {
+      "id": "ma-4-q1",
+      "question": "Diminuer de 25 %, c'est multiplier par :",
+      "bonneReponse": "0,75",
+      "mauvaisesReponses": [
+       "0,25",
+       "1,25"
+      ],
+      "explication": "1 − 0,25 = 0,75."
+     },
+     {
+      "id": "ma-4-q2",
+      "question": "Après +10 % un article vaut 110 €. Prix de départ :",
+      "bonneReponse": "100 €",
+      "mauvaisesReponses": [
+       "99 €",
+       "101 €"
+      ],
+      "explication": "110 ÷ 1,10 = 100. On divise, on ne soustrait pas 10 %."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hg",
+  "nom": "Histoire-Géo EMC",
+  "icone": "🌍",
+  "lecons": [
+   {
+    "id": "hg-0",
+    "titre": "La Guerre froide",
+    "points": [
+     "1947 à 1991 : les États-Unis et l'URSS s'opposent sans guerre directe entre eux.",
+     "1948-1949 : blocus de Berlin.",
+     "1961 : construction du mur de Berlin. 1962 : crise de Cuba.",
+     "1989 : chute du mur. 1991 : fin de l'URSS."
+    ],
+    "cards": [
+     {
+      "id": "hg-0-c0",
+      "recto": "Chute du mur de Berlin ?",
+      "verso": "1989"
+     },
+     {
+      "id": "hg-0-c1",
+      "recto": "Crise des missiles de Cuba ?",
+      "verso": "1962"
+     },
+     {
+      "id": "hg-0-c2",
+      "recto": "Fin de l'URSS ?",
+      "verso": "1991"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "hg-0-q0",
+      "question": "Quels sont les deux grands rivaux ?",
+      "bonneReponse": "États-Unis et URSS",
+      "mauvaisesReponses": [
+       "France et Allemagne",
+       "Chine et Japon"
+      ],
+      "explication": "Chacun dirige un bloc."
+     },
+     {
+      "id": "hg-0-q1",
+      "question": "Le mur de Berlin est construit en :",
+      "bonneReponse": "1961",
+      "mauvaisesReponses": [
+       "1989",
+       "1947"
+      ],
+      "explication": "1989 est l'année de sa chute, pas de sa construction."
+     },
+     {
+      "id": "hg-0-q2",
+      "question": "La crise de Cuba a lieu en :",
+      "bonneReponse": "1962",
+      "mauvaisesReponses": [
+       "1991",
+       "1948"
+      ],
+      "explication": "En 1962, le risque de guerre nucléaire est très fort."
+     }
+    ]
+   },
+   {
+    "id": "hg-1",
+    "titre": "La construction européenne",
+    "points": [
+     "1950 : la déclaration Schuman propose de mettre en commun le charbon et l'acier.",
+     "1951 : création de la CECA, avec six pays.",
+     "1957 : le traité de Rome crée la CEE.",
+     "1992 : le traité de Maastricht crée l'Union européenne.",
+     "2002 : les pièces et billets en euros entrent en circulation."
+    ],
+    "cards": [
+     {
+      "id": "hg-1-c0",
+      "recto": "Déclaration Schuman ?",
+      "verso": "1950"
+     },
+     {
+      "id": "hg-1-c1",
+      "recto": "Traité de Rome ?",
+      "verso": "1957"
+     },
+     {
+      "id": "hg-1-c2",
+      "recto": "Traité de Maastricht ?",
+      "verso": "1992"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "hg-1-q0",
+      "question": "Quel traité crée la CEE ?",
+      "bonneReponse": "Le traité de Rome",
+      "mauvaisesReponses": [
+       "Le traité de Maastricht",
+       "Le traité de Versailles"
+      ],
+      "explication": "Rome, 1957. Maastricht crée l'Union européenne bien plus tard."
+     },
+     {
+      "id": "hg-1-q1",
+      "question": "L'Union européenne naît du traité signé en :",
+      "bonneReponse": "1992",
+      "mauvaisesReponses": [
+       "1957",
+       "2002"
+      ],
+      "explication": "2002 est l'arrivée des pièces et billets en euros."
+     },
+     {
+      "id": "hg-1-q2",
+      "question": "La CECA concerne :",
+      "bonneReponse": "Le charbon et l'acier",
+      "mauvaisesReponses": [
+       "Le pétrole et le gaz",
+       "La monnaie unique"
+      ],
+      "explication": "C : charbon, A : acier."
+     }
+    ]
+   },
+   {
+    "id": "hg-2",
+    "titre": "La décolonisation",
+    "points": [
+     "Après 1945, de nombreux peuples colonisés réclament leur indépendance.",
+     "1947 : indépendance de l'Inde et du Pakistan.",
+     "1954 : fin de la guerre d'Indochine avec les accords de Genève.",
+     "1955 : la conférence de Bandung condamne le colonialisme.",
+     "1962 : les accords d'Évian précèdent l'indépendance de l'Algérie."
+    ],
+    "cards": [
+     {
+      "id": "hg-2-c0",
+      "recto": "Indépendance de l'Inde ?",
+      "verso": "1947"
+     },
+     {
+      "id": "hg-2-c1",
+      "recto": "Conférence de Bandung ?",
+      "verso": "1955"
+     },
+     {
+      "id": "hg-2-c2",
+      "recto": "Indépendance de l'Algérie ?",
+      "verso": "1962"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "hg-2-q0",
+      "question": "L'Algérie devient indépendante en :",
+      "bonneReponse": "1962",
+      "mauvaisesReponses": [
+       "1954",
+       "1947"
+      ],
+      "explication": "1954 marque le début de la guerre d'Algérie, pas sa fin."
+     },
+     {
+      "id": "hg-2-q1",
+      "question": "La conférence de Bandung réunit surtout :",
+      "bonneReponse": "Des pays d'Asie et d'Afrique",
+      "mauvaisesReponses": [
+       "Les six pays de la CECA",
+       "Les vainqueurs de 1918"
+      ],
+      "explication": "Elle affirme le droit des peuples à disposer d'eux-mêmes."
+     },
+     {
+      "id": "hg-2-q2",
+      "question": "Les accords de Genève de 1954 concernent :",
+      "bonneReponse": "L'Indochine",
+      "mauvaisesReponses": [
+       "L'Algérie",
+       "L'Inde"
+      ],
+      "explication": "Pour l'Algérie, ce sont les accords d'Évian."
+     }
+    ]
+   },
+   {
+    "id": "hg-3",
+    "titre": "La Ve République",
+    "points": [
+     "La Constitution de la Ve République date de 1958.",
+     "Depuis le référendum de 1962, le Président est élu au suffrage universel direct.",
+     "Le mandat présidentiel dure 5 ans depuis la réforme de 2000.",
+     "Le Parlement vote la loi : Assemblée nationale et Sénat.",
+     "Le Conseil constitutionnel vérifie que les lois respectent la Constitution."
+    ],
+    "cards": [
+     {
+      "id": "hg-3-c0",
+      "recto": "Date de la Constitution ?",
+      "verso": "1958"
+     },
+     {
+      "id": "hg-3-c1",
+      "recto": "Les deux chambres du Parlement ?",
+      "verso": "Assemblée nationale et Sénat"
+     },
+     {
+      "id": "hg-3-c2",
+      "recto": "Durée du mandat présidentiel ?",
+      "verso": "5 ans"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "hg-3-q0",
+      "question": "Qui vote la loi ?",
+      "bonneReponse": "Le Parlement",
+      "mauvaisesReponses": [
+       "Le Conseil constitutionnel",
+       "Le préfet"
+      ],
+      "explication": "Le Conseil constitutionnel contrôle la loi, il ne la vote pas."
+     },
+     {
+      "id": "hg-3-q1",
+      "question": "Le Président est élu :",
+      "bonneReponse": "Au suffrage universel direct",
+      "mauvaisesReponses": [
+       "Par le Sénat",
+       "Par le Premier ministre"
+      ],
+      "explication": "Les citoyens votent directement pour lui."
+     },
+     {
+      "id": "hg-3-q2",
+      "question": "Le mandat présidentiel dure :",
+      "bonneReponse": "5 ans",
+      "mauvaisesReponses": [
+       "7 ans",
+       "6 ans"
+      ],
+      "explication": "7 ans était la règle avant la réforme de 2000."
+     }
+    ]
+   },
+   {
+    "id": "hg-4",
+    "titre": "La mondialisation",
+    "points": [
+     "La mondialisation, c'est l'augmentation des échanges de biens, d'argent et d'informations à l'échelle du monde.",
+     "Les firmes transnationales produisent et vendent dans plusieurs pays.",
+     "Les grandes métropoles mondiales concentrent les décisions : New York, Londres, Tokyo, Paris.",
+     "Effets positifs : prix plus bas, produits variés. Effets négatifs : délocalisations, pollution, inégalités."
+    ],
+    "cards": [
+     {
+      "id": "hg-4-c0",
+      "recto": "Qu'est-ce qu'une firme transnationale ?",
+      "verso": "Une entreprise présente dans plusieurs pays"
+     },
+     {
+      "id": "hg-4-c1",
+      "recto": "Cite une métropole mondiale.",
+      "verso": "New York (ou Londres, Tokyo, Paris)"
+     },
+     {
+      "id": "hg-4-c2",
+      "recto": "Un effet négatif de la mondialisation ?",
+      "verso": "Les délocalisations ou la pollution"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "hg-4-q0",
+      "question": "La mondialisation désigne :",
+      "bonneReponse": "L'augmentation des échanges dans le monde",
+      "mauvaisesReponses": [
+       "La fermeture des frontières",
+       "La fin des entreprises"
+      ],
+      "explication": "Les flux de marchandises, d'argent et d'infos circulent partout."
+     },
+     {
+      "id": "hg-4-q1",
+      "question": "Une entreprise qui produit dans 10 pays est :",
+      "bonneReponse": "Une firme transnationale",
+      "mauvaisesReponses": [
+       "Une association",
+       "Un service public"
+      ],
+      "explication": "Elle organise sa production à l'échelle mondiale."
+     },
+     {
+      "id": "hg-4-q2",
+      "question": "Un effet positif de la mondialisation :",
+      "bonneReponse": "Des produits variés à prix plus bas",
+      "mauvaisesReponses": [
+       "Moins de pollution",
+       "La fin des inégalités"
+      ],
+      "explication": "La concurrence mondiale fait baisser certains prix."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an",
+  "nom": "Anglais",
+  "icone": "🇬🇧",
+  "lecons": [
+   {
+    "id": "an-0",
+    "titre": "Hollywood : prétérit ou present perfect",
+    "points": [
+     "Prétérit : action finie, datée. The first Oscars took place in 1929.",
+     "Present perfect : lien avec le présent. I have seen this film.",
+     "Avec « in 1929 », « yesterday », « ago » : prétérit.",
+     "Avec « ever », « never », « since » : souvent present perfect."
+    ],
+    "cards": [
+     {
+      "id": "an-0-c0",
+      "recto": "a movie star",
+      "verso": "une vedette de cinéma"
+     },
+     {
+      "id": "an-0-c1",
+      "recto": "a director",
+      "verso": "un réalisateur"
+     },
+     {
+      "id": "an-0-c2",
+      "recto": "a screenplay",
+      "verso": "un scénario"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "an-0-q0",
+      "question": "The first Oscars ___ place in 1929.",
+      "bonneReponse": "took",
+      "mauvaisesReponses": [
+       "have taken",
+       "take"
+      ],
+      "explication": "Date précise et passée : prétérit."
+     },
+     {
+      "id": "an-0-q1",
+      "question": "Have you ever ___ Los Angeles?",
+      "bonneReponse": "visited",
+      "mauvaisesReponses": [
+       "visit",
+       "visiting"
+      ],
+      "explication": "Have + participe passé."
+     },
+     {
+      "id": "an-0-q2",
+      "question": "« Un réalisateur » se dit :",
+      "bonneReponse": "a director",
+      "mauvaisesReponses": [
+       "a producer",
+       "an actor"
+      ],
+      "explication": "Le producer finance et organise, le director dirige le tournage."
+     }
+    ]
+   },
+   {
+    "id": "an-1",
+    "titre": "Les modaux",
+    "points": [
+     "Can exprime la capacité : I can speak English.",
+     "Must exprime une obligation forte ; mustn't une interdiction.",
+     "Don't have to signifie que ce n'est pas obligatoire.",
+     "Should sert à donner un conseil.",
+     "Après can, must, should : verbe sans « to » et sans « s »."
+    ],
+    "cards": [
+     {
+      "id": "an-1-c0",
+      "recto": "Conseil en anglais ?",
+      "verso": "should"
+     },
+     {
+      "id": "an-1-c1",
+      "recto": "Interdiction ?",
+      "verso": "mustn't"
+     },
+     {
+      "id": "an-1-c2",
+      "recto": "Ce n'est pas obligatoire ?",
+      "verso": "don't have to"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "an-1-q0",
+      "question": "You ___ smoke here. It's forbidden.",
+      "bonneReponse": "mustn't",
+      "mauvaisesReponses": [
+       "don't have to",
+       "should"
+      ],
+      "explication": "Forbidden = interdit. Don't have to voudrait dire « pas obligé »."
+     },
+     {
+      "id": "an-1-q1",
+      "question": "It's Sunday. I ___ get up early.",
+      "bonneReponse": "don't have to",
+      "mauvaisesReponses": [
+       "mustn't",
+       "can't to"
+      ],
+      "explication": "Rien ne l'oblige : ce n'est pas une interdiction."
+     },
+     {
+      "id": "an-1-q2",
+      "question": "Choisis la phrase correcte.",
+      "bonneReponse": "She can swim.",
+      "mauvaisesReponses": [
+       "She cans swim.",
+       "She can to swim."
+      ],
+      "explication": "Un modal ne prend ni « s » ni « to »."
+     }
+    ]
+   },
+   {
+    "id": "an-2",
+    "titre": "L'e-mail professionnel",
+    "points": [
+     "Nom connu : Dear Mr Smith / Dear Ms Smith. Nom inconnu : Dear Sir or Madam.",
+     "But du message : I am writing to…",
+     "Pièce jointe : Please find attached…",
+     "Avant la fin : I look forward to hearing from you.",
+     "Signature : Yours sincerely si tu as nommé la personne, Yours faithfully sinon."
+    ],
+    "cards": [
+     {
+      "id": "an-2-c0",
+      "recto": "Pièce jointe : la formule ?",
+      "verso": "Please find attached"
+     },
+     {
+      "id": "an-2-c1",
+      "recto": "Dear Sir or Madam se termine par…",
+      "verso": "Yours faithfully"
+     },
+     {
+      "id": "an-2-c2",
+      "recto": "J'écris pour… ",
+      "verso": "I am writing to"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "an-2-q0",
+      "question": "Après « Dear Sir or Madam », on signe :",
+      "bonneReponse": "Yours faithfully",
+      "mauvaisesReponses": [
+       "Yours sincerely",
+       "See you"
+      ],
+      "explication": "Sincerely s'emploie quand on a nommé la personne (usage britannique)."
+     },
+     {
+      "id": "an-2-q1",
+      "question": "Complète : I look forward to ___ from you.",
+      "bonneReponse": "hearing",
+      "mauvaisesReponses": [
+       "hear",
+       "heard"
+      ],
+      "explication": "Ici « to » est une préposition : verbe en -ing."
+     },
+     {
+      "id": "an-2-q2",
+      "question": "Pour signaler une pièce jointe :",
+      "bonneReponse": "Please find attached",
+      "mauvaisesReponses": [
+       "Please find joined",
+       "Here is in piece"
+      ],
+      "explication": "« Joined » est un calque du français."
+     }
+    ]
+   },
+   {
+    "id": "an-3",
+    "titre": "Le conditionnel",
+    "points": [
+     "Condition possible : If + présent, will + verbe.",
+     "Exemple : If it rains, I will stay home.",
+     "Hypothèse imaginaire : If + prétérit, would + verbe.",
+     "Exemple : If I had money, I would travel.",
+     "Pas de will ni de would juste après if dans ces structures."
+    ],
+    "cards": [
+     {
+      "id": "an-3-c0",
+      "recto": "If + présent, …",
+      "verso": "will + verbe"
+     },
+     {
+      "id": "an-3-c1",
+      "recto": "If + prétérit, …",
+      "verso": "would + verbe"
+     },
+     {
+      "id": "an-3-c2",
+      "recto": "If I ___ you (conseil)",
+      "verso": "were"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "an-3-q0",
+      "question": "If it rains, I ___ at home.",
+      "bonneReponse": "will stay",
+      "mauvaisesReponses": [
+       "would stayed",
+       "stayed"
+      ],
+      "explication": "Condition possible : présent après if, will ensuite."
+     },
+     {
+      "id": "an-3-q1",
+      "question": "If I had a car, I ___ to work.",
+      "bonneReponse": "would drive",
+      "mauvaisesReponses": [
+       "will drove",
+       "drive"
+      ],
+      "explication": "If + prétérit appelle would."
+     },
+     {
+      "id": "an-3-q2",
+      "question": "Choisis la phrase correcte.",
+      "bonneReponse": "If you work, you will pass.",
+      "mauvaisesReponses": [
+       "If you will work, you pass.",
+       "If you would work, you will pass."
+      ],
+      "explication": "On ne met pas will ou would après if ici."
+     }
+    ]
+   },
+   {
+    "id": "an-4",
+    "titre": "Se présenter en anglais",
+    "points": [
+     "My name is… I am 17 years old. I live in Pantin, near Paris.",
+     "I am a student in a vocational high school. I study administration and management.",
+     "In the future, I want to work in cybersecurity. (Dans le futur, je veux travailler dans la cybersécurité.)",
+     "I am serious, motivated and I like working in a team. (sérieux, motivé, travail en équipe)"
+    ],
+    "cards": [
+     {
+      "id": "an-4-c0",
+      "recto": "Comment dire « J'habite à Pantin » ?",
+      "verso": "I live in Pantin"
+     },
+     {
+      "id": "an-4-c1",
+      "recto": "Comment dire « Je suis motivé » ?",
+      "verso": "I am motivated"
+     },
+     {
+      "id": "an-4-c2",
+      "recto": "Comment dire « travailler en équipe » ?",
+      "verso": "To work in a team"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "an-4-q0",
+      "question": "« I live near Paris » veut dire :",
+      "bonneReponse": "J'habite près de Paris",
+      "mauvaisesReponses": [
+       "Je travaille à Paris",
+       "Je vais à Paris"
+      ],
+      "explication": "Near = près de."
+     },
+     {
+      "id": "an-4-q1",
+      "question": "Pour dire ton âge :",
+      "bonneReponse": "I am 17 years old",
+      "mauvaisesReponses": [
+       "I have 17 years",
+       "I am 17 years"
+      ],
+      "explication": "En anglais on utilise le verbe be, pas have."
+     },
+     {
+      "id": "an-4-q2",
+      "question": "« In the future, I want to… » sert à parler :",
+      "bonneReponse": "De ton projet",
+      "mauvaisesReponses": [
+       "De ton passé",
+       "De ton adresse"
+      ],
+      "explication": "C'est la phrase clé pour un entretien ou un oral."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es",
+  "nom": "Espagnol",
+  "icone": "🇪🇸",
+  "lecons": [
+   {
+    "id": "es-0",
+    "titre": "Le pretérito perfecto",
+    "points": [
+     "Formation : haber au présent + participe passé.",
+     "he, has, ha, hemos, habéis, han.",
+     "Participes : -ar donne -ado, -er et -ir donnent -ido.",
+     "Irréguliers : hecho (hacer), visto (ver), dicho (decir)."
+    ],
+    "cards": [
+     {
+      "id": "es-0-c0",
+      "recto": "Haber avec « nosotros » ?",
+      "verso": "hemos"
+     },
+     {
+      "id": "es-0-c1",
+      "recto": "Participe de hacer ?",
+      "verso": "hecho"
+     },
+     {
+      "id": "es-0-c2",
+      "recto": "Participe de comer ?",
+      "verso": "comido"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "es-0-q0",
+      "question": "Yo ___ hablado.",
+      "bonneReponse": "he",
+      "mauvaisesReponses": [
+       "ha",
+       "has"
+      ],
+      "explication": "he = yo. ha = él, ella, usted."
+     },
+     {
+      "id": "es-0-q1",
+      "question": "Participe de ver :",
+      "bonneReponse": "visto",
+      "mauvaisesReponses": [
+       "veído",
+       "vido"
+      ],
+      "explication": "Il est irrégulier, à apprendre par cœur."
+     },
+     {
+      "id": "es-0-q2",
+      "question": "Ellos ___ comido.",
+      "bonneReponse": "han",
+      "mauvaisesReponses": [
+       "hemos",
+       "habéis"
+      ],
+      "explication": "han = ellos, ellas, ustedes."
+     }
+    ]
+   },
+   {
+    "id": "es-1",
+    "titre": "El pretérito indefinido",
+    "points": [
+     "Il raconte une action terminée dans un passé coupé du présent : ayer, el año pasado.",
+     "Verbes en -ar : hablé, hablaste, habló, hablamos, hablasteis, hablaron.",
+     "Verbes en -er et -ir : comí, comiste, comió, comimos, comisteis, comieron.",
+     "Ser et ir ont les mêmes formes : fui, fuiste, fue, fuimos, fuisteis, fueron.",
+     "Tener : tuve. Hacer : hice, hizo."
+    ],
+    "cards": [
+     {
+      "id": "es-1-c0",
+      "recto": "« J'ai parlé » (hier) ?",
+      "verso": "hablé"
+     },
+     {
+      "id": "es-1-c1",
+      "recto": "Ir avec « yo » à l'indefinido ?",
+      "verso": "fui"
+     },
+     {
+      "id": "es-1-c2",
+      "recto": "Tener avec « yo » ?",
+      "verso": "tuve"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "es-1-q0",
+      "question": "Ayer yo ___ con mi amigo.",
+      "bonneReponse": "hablé",
+      "mauvaisesReponses": [
+       "hablo",
+       "hablaré"
+      ],
+      "explication": "Ayer impose le passé ; hablo est un présent."
+     },
+     {
+      "id": "es-1-q1",
+      "question": "El año pasado ellos ___ a Madrid.",
+      "bonneReponse": "fueron",
+      "mauvaisesReponses": [
+       "van",
+       "irán"
+      ],
+      "explication": "Fueron : ir à l'indefinido."
+     },
+     {
+      "id": "es-1-q2",
+      "question": "Él ___ los deberes ayer.",
+      "bonneReponse": "hizo",
+      "mauvaisesReponses": [
+       "hacio",
+       "hace"
+      ],
+      "explication": "Hacer est irrégulier : hizo avec un z."
+     }
+    ]
+   },
+   {
+    "id": "es-2",
+    "titre": "Ser y estar",
+    "points": [
+     "Ser : identité, origine, profession, caractéristique durable.",
+     "Estar : lieu où l'on se trouve et état passager.",
+     "Ser : soy, eres, es, somos, sois, son.",
+     "Estar : estoy, estás, está, estamos, estáis, están.",
+     "Estar + gérondif exprime une action en cours : estoy estudiando."
+    ],
+    "cards": [
+     {
+      "id": "es-2-c0",
+      "recto": "Pour situer une personne ou une chose ?",
+      "verso": "estar"
+     },
+     {
+      "id": "es-2-c1",
+      "recto": "Pour la profession ?",
+      "verso": "ser"
+     },
+     {
+      "id": "es-2-c2",
+      "recto": "« Je suis en train d'étudier » ?",
+      "verso": "estoy estudiando"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "es-2-q0",
+      "question": "Madrid ___ en España.",
+      "bonneReponse": "está",
+      "mauvaisesReponses": [
+       "es",
+       "son"
+      ],
+      "explication": "Localisation : estar."
+     },
+     {
+      "id": "es-2-q1",
+      "question": "Mi padre ___ profesor.",
+      "bonneReponse": "es",
+      "mauvaisesReponses": [
+       "está",
+       "estás"
+      ],
+      "explication": "Profession : ser."
+     },
+     {
+      "id": "es-2-q2",
+      "question": "Hoy yo ___ cansado.",
+      "bonneReponse": "estoy",
+      "mauvaisesReponses": [
+       "soy",
+       "está"
+      ],
+      "explication": "État passager, et « yo » donne estoy."
+     }
+    ]
+   },
+   {
+    "id": "es-3",
+    "titre": "El futuro",
+    "points": [
+     "On ajoute les terminaisons à l'infinitif entier.",
+     "Terminaisons : -é, -ás, -á, -emos, -éis, -án.",
+     "Exemple : hablaré, comerás, vivirá.",
+     "Irréguliers : tendré (tener), haré (hacer), podré (poder), saldré (salir).",
+     "Futur proche : ir a + infinitif : voy a estudiar."
+    ],
+    "cards": [
+     {
+      "id": "es-3-c0",
+      "recto": "Futur de tener avec « yo » ?",
+      "verso": "tendré"
+     },
+     {
+      "id": "es-3-c1",
+      "recto": "Futur de hacer avec « yo » ?",
+      "verso": "haré"
+     },
+     {
+      "id": "es-3-c2",
+      "recto": "Futur proche ?",
+      "verso": "ir a + infinitif"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "es-3-q0",
+      "question": "Mañana yo ___ en casa. (estudiar)",
+      "bonneReponse": "estudiaré",
+      "mauvaisesReponses": [
+       "estudié",
+       "estudio a"
+      ],
+      "explication": "Mañana + futur : infinitif + é."
+     },
+     {
+      "id": "es-3-q1",
+      "question": "Futur de « hacer » avec yo :",
+      "bonneReponse": "haré",
+      "mauvaisesReponses": [
+       "haceré",
+       "hizo"
+      ],
+      "explication": "Hacer est irrégulier au futur."
+     },
+     {
+      "id": "es-3-q2",
+      "question": "« Nous allons manger » :",
+      "bonneReponse": "Vamos a comer",
+      "mauvaisesReponses": [
+       "Vamos comer",
+       "Iremos a comido"
+      ],
+      "explication": "Il faut « a » puis l'infinitif."
+     }
+    ]
+   },
+   {
+    "id": "es-4",
+    "titre": "Carta de motivación : phrases types",
+    "points": [
+     "Me llamo… y soy estudiante de último curso. (Je m'appelle… et je suis en terminale.)",
+     "Le escribo para solicitar un puesto en su empresa. (Je vous écris pour postuler dans votre entreprise.) — avec usted, on dit su, pas tu.",
+     "Soy una persona seria, motivada y organizada. (Je suis sérieux, motivé et organisé.)",
+     "Tengo experiencia en… y me gusta trabajar en equipo. (J'ai de l'expérience en… et j'aime le travail en équipe.)",
+     "Quedo a su disposición para una entrevista. Atentamente. (Je reste à votre disposition pour un entretien. Cordialement.)"
+    ],
+    "cards": [
+     {
+      "id": "es-4-c0",
+      "recto": "Comment dire « Je vous écris pour postuler » ?",
+      "verso": "Le escribo para solicitar un puesto"
+     },
+     {
+      "id": "es-4-c1",
+      "recto": "Avec usted, « votre entreprise » se dit :",
+      "verso": "Su empresa"
+     },
+     {
+      "id": "es-4-c2",
+      "recto": "La formule de fin polie ?",
+      "verso": "Atentamente"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "es-4-q0",
+      "question": "« Su empresa » utilise su parce que :",
+      "bonneReponse": "On vouvoie avec usted",
+      "mauvaisesReponses": [
+       "C'est un ami",
+       "C'est au pluriel"
+      ],
+      "explication": "Avec usted, le possessif est su. Tu = ton, pour un proche."
+     },
+     {
+      "id": "es-4-q1",
+      "question": "« Soy una persona seria y motivada » veut dire :",
+      "bonneReponse": "Je suis sérieux et motivé",
+      "mauvaisesReponses": [
+       "Je suis fatigué",
+       "Je cherche un stage"
+      ],
+      "explication": "Seria = sérieux, motivada = motivé."
+     },
+     {
+      "id": "es-4-q2",
+      "question": "Pour finir la lettre poliment :",
+      "bonneReponse": "Atentamente",
+      "mauvaisesReponses": [
+       "Hola",
+       "Gracias por todo, chao"
+      ],
+      "explication": "Atentamente = cordialement, la formule formelle."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ed",
+  "nom": "Éco-Droit",
+  "icone": "⚖️",
+  "lecons": [
+   {
+    "id": "ed-0",
+    "titre": "Le contrat",
+    "points": [
+     "Un contrat valide exige : consentement, capacité, contenu licite et certain.",
+     "Le CDI est la forme normale du contrat de travail.",
+     "Le CDD répond à un besoin temporaire et doit être écrit.",
+     "Le SMIC est le salaire horaire minimum légal."
+    ],
+    "cards": [
+     {
+      "id": "ed-0-c0",
+      "recto": "3 conditions de validité ?",
+      "verso": "Consentement, capacité, contenu licite et certain"
+     },
+     {
+      "id": "ed-0-c1",
+      "recto": "Forme normale du contrat de travail ?",
+      "verso": "Le CDI"
+     },
+     {
+      "id": "ed-0-c2",
+      "recto": "SMIC ?",
+      "verso": "Salaire minimum légal"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ed-0-q0",
+      "question": "Quel contrat doit obligatoirement être écrit ?",
+      "bonneReponse": "Le CDD",
+      "mauvaisesReponses": [
+       "Le CDI à temps plein",
+       "Aucun"
+      ],
+      "explication": "Sans écrit, un CDD peut être requalifié en CDI."
+     },
+     {
+      "id": "ed-0-q1",
+      "question": "Condition de validité d'un contrat :",
+      "bonneReponse": "Le consentement",
+      "mauvaisesReponses": [
+       "La publicité",
+       "Un témoin"
+      ],
+      "explication": "Sans accord libre des parties, pas de contrat valable."
+     },
+     {
+      "id": "ed-0-q2",
+      "question": "La forme normale du travail salarié est :",
+      "bonneReponse": "Le CDI",
+      "mauvaisesReponses": [
+       "Le CDD",
+       "L'intérim"
+      ],
+      "explication": "CDD et intérim sont des exceptions."
+     }
+    ]
+   },
+   {
+    "id": "ed-1",
+    "titre": "La rupture du contrat de travail",
+    "points": [
+     "La démission est la rupture à l'initiative du salarié.",
+     "Le licenciement est la rupture à l'initiative de l'employeur.",
+     "Un licenciement doit reposer sur une cause réelle et sérieuse.",
+     "La rupture conventionnelle est un accord entre les deux parties, pour un CDI.",
+     "Après sa signature, chacun a 15 jours calendaires pour se rétracter."
+    ],
+    "cards": [
+     {
+      "id": "ed-1-c0",
+      "recto": "Rupture décidée par le salarié ?",
+      "verso": "La démission"
+     },
+     {
+      "id": "ed-1-c1",
+      "recto": "Condition d'un licenciement ?",
+      "verso": "Une cause réelle et sérieuse"
+     },
+     {
+      "id": "ed-1-c2",
+      "recto": "Délai de rétractation d'une rupture conventionnelle ?",
+      "verso": "15 jours calendaires"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ed-1-q0",
+      "question": "Qui décide d'un licenciement ?",
+      "bonneReponse": "L'employeur",
+      "mauvaisesReponses": [
+       "Le salarié",
+       "Le client"
+      ],
+      "explication": "Si c'est le salarié qui part de lui-même, c'est une démission."
+     },
+     {
+      "id": "ed-1-q1",
+      "question": "La rupture conventionnelle suppose :",
+      "bonneReponse": "L'accord des deux parties",
+      "mauvaisesReponses": [
+       "La décision du seul employeur",
+       "Une faute grave"
+      ],
+      "explication": "Personne ne peut l'imposer à l'autre."
+     },
+     {
+      "id": "ed-1-q2",
+      "question": "Le délai de rétractation est de :",
+      "bonneReponse": "15 jours calendaires",
+      "mauvaisesReponses": [
+       "48 heures",
+       "3 mois"
+      ],
+      "explication": "On compte tous les jours du calendrier."
+     }
+    ]
+   },
+   {
+    "id": "ed-2",
+    "titre": "Les formes d'entreprise",
+    "points": [
+     "En entreprise individuelle, une seule personne exerce en son nom.",
+     "Une société est une personne morale distincte de ses associés.",
+     "SARL : société à responsabilité limitée ; EURL si un seul associé.",
+     "SAS : société par actions simplifiée ; SASU si un seul associé.",
+     "En SARL et en SAS, la perte des associés est en principe limitée à leurs apports."
+    ],
+    "cards": [
+     {
+      "id": "ed-2-c0",
+      "recto": "SARL à un seul associé ?",
+      "verso": "EURL"
+     },
+     {
+      "id": "ed-2-c1",
+      "recto": "SAS à un seul associé ?",
+      "verso": "SASU"
+     },
+     {
+      "id": "ed-2-c2",
+      "recto": "Risque de l'associé en SARL ?",
+      "verso": "En principe limité à ses apports"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ed-2-q0",
+      "question": "Une SAS avec un seul associé s'appelle :",
+      "bonneReponse": "SASU",
+      "mauvaisesReponses": [
+       "EURL",
+       "SNC"
+      ],
+      "explication": "U comme unipersonnelle."
+     },
+     {
+      "id": "ed-2-q1",
+      "question": "Une société est :",
+      "bonneReponse": "Une personne morale",
+      "mauvaisesReponses": [
+       "Une personne physique",
+       "Un contrat de travail"
+      ],
+      "explication": "Elle a son propre nom et son propre patrimoine."
+     },
+     {
+      "id": "ed-2-q2",
+      "question": "En SARL, un associé risque en principe :",
+      "bonneReponse": "Ses apports",
+      "mauvaisesReponses": [
+       "Tous ses biens",
+       "Rien du tout"
+      ],
+      "explication": "La limite, c'est ce qu'il a apporté, sauf exceptions (faute, caution personnelle)."
+     }
+    ]
+   },
+   {
+    "id": "ed-3",
+    "titre": "Le marché et les prix",
+    "points": [
+     "Le marché est la rencontre de l'offre et de la demande.",
+     "En général, quand le prix monte, la demande baisse et l'offre augmente.",
+     "Le prix d'équilibre égalise quantités offertes et demandées.",
+     "Monopole : un seul vendeur. Oligopole : quelques vendeurs.",
+     "La concurrence pousse à améliorer prix et qualité."
+    ],
+    "cards": [
+     {
+      "id": "ed-3-c0",
+      "recto": "Un seul vendeur ?",
+      "verso": "Monopole"
+     },
+     {
+      "id": "ed-3-c1",
+      "recto": "Quelques vendeurs ?",
+      "verso": "Oligopole"
+     },
+     {
+      "id": "ed-3-c2",
+      "recto": "Offre = demande ?",
+      "verso": "Prix d'équilibre"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ed-3-q0",
+      "question": "Quand le prix monte, la demande en général :",
+      "bonneReponse": "Baisse",
+      "mauvaisesReponses": [
+       "Monte",
+       "Ne change jamais"
+      ],
+      "explication": "Les acheteurs se retiennent ou changent de produit."
+     },
+     {
+      "id": "ed-3-q1",
+      "question": "Trois opérateurs se partagent un marché. C'est un :",
+      "bonneReponse": "Oligopole",
+      "mauvaisesReponses": [
+       "Monopole",
+       "Équilibre"
+      ],
+      "explication": "Oligopole : peu de vendeurs."
+     },
+     {
+      "id": "ed-3-q2",
+      "question": "Au prix d'équilibre :",
+      "bonneReponse": "L'offre égale la demande",
+      "mauvaisesReponses": [
+       "L'offre est nulle",
+       "La demande dépasse l'offre"
+      ],
+      "explication": "C'est la définition même de l'équilibre."
+     }
+    ]
+   },
+   {
+    "id": "ed-4",
+    "titre": "Le consommateur et ses droits",
+    "points": [
+     "Le consommateur est protégé : le vendeur doit informer sur le prix, les caractéristiques et les délais.",
+     "Achat à distance (internet) : délai de rétractation de 14 jours pour changer d'avis.",
+     "La garantie légale de conformité dure 2 ans pour un produit neuf défectueux.",
+     "Les clauses abusives, qui déséquilibrent le contrat au détriment du consommateur, sont interdites."
+    ],
+    "cards": [
+     {
+      "id": "ed-4-c0",
+      "recto": "Délai de rétractation sur internet ?",
+      "verso": "14 jours"
+     },
+     {
+      "id": "ed-4-c1",
+      "recto": "Durée de la garantie légale de conformité ?",
+      "verso": "2 ans"
+     },
+     {
+      "id": "ed-4-c2",
+      "recto": "Une clause abusive, c'est :",
+      "verso": "Une clause qui désavantage le consommateur"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ed-4-q0",
+      "question": "Tu achètes en ligne, tu peux changer d'avis pendant :",
+      "bonneReponse": "14 jours",
+      "mauvaisesReponses": [
+       "24 heures",
+       "6 mois"
+      ],
+      "explication": "C'est le délai de rétractation pour la vente à distance."
+     },
+     {
+      "id": "ed-4-q1",
+      "question": "Un téléphone neuf tombe en panne au bout d'un an :",
+      "bonneReponse": "La garantie légale de conformité s'applique",
+      "mauvaisesReponses": [
+       "Rien n'est possible",
+       "Tu dois racheter un téléphone"
+      ],
+      "explication": "La garantie légale dure 2 ans."
+     },
+     {
+      "id": "ed-4-q2",
+      "question": "Le vendeur doit obligatoirement indiquer :",
+      "bonneReponse": "Le prix et les caractéristiques du produit",
+      "mauvaisesReponses": [
+       "Son avis personnel",
+       "Le nom des autres clients"
+      ],
+      "explication": "C'est l'obligation d'information du consommateur."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ps",
+  "nom": "PSE",
+  "icone": "🚑",
+  "lecons": [
+   {
+    "id": "ps-0",
+    "titre": "Alerter et secourir",
+    "points": [
+     "Ordre à suivre : protéger, alerter, secourir.",
+     "15 : SAMU. 17 : police. 18 : pompiers. 112 : urgence en Europe.",
+     "Donne le lieu, les faits, l'état de la victime.",
+     "Ne raccroche pas avant qu'on te le dise."
+    ],
+    "cards": [
+     {
+      "id": "ps-0-c0",
+      "recto": "Numéro européen d'urgence ?",
+      "verso": "112"
+     },
+     {
+      "id": "ps-0-c1",
+      "recto": "Numéro du SAMU ?",
+      "verso": "15"
+     },
+     {
+      "id": "ps-0-c2",
+      "recto": "Première action face à un accident ?",
+      "verso": "Protéger"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ps-0-q0",
+      "question": "Que fais-tu en premier ?",
+      "bonneReponse": "Protéger",
+      "mauvaisesReponses": [
+       "Secourir",
+       "Partir chercher un proche"
+      ],
+      "explication": "Si tu ne sécurises pas, il peut y avoir une deuxième victime."
+     },
+     {
+      "id": "ps-0-q1",
+      "question": "Les pompiers :",
+      "bonneReponse": "18",
+      "mauvaisesReponses": [
+       "17",
+       "15"
+      ],
+      "explication": "17 c'est la police, 15 le SAMU."
+     },
+     {
+      "id": "ps-0-q2",
+      "question": "Quand raccrocher ?",
+      "bonneReponse": "Quand on te le dit",
+      "mauvaisesReponses": [
+       "Dès l'adresse donnée",
+       "Après 10 secondes"
+      ],
+      "explication": "Le secours peut encore avoir besoin d'informations."
+     }
+    ]
+   },
+   {
+    "id": "ps-1",
+    "titre": "Les risques professionnels",
+    "points": [
+     "Un danger est ce qui peut causer un dommage.",
+     "La situation dangereuse : une personne est exposée au danger.",
+     "Le dommage est la blessure ou l'atteinte à la santé.",
+     "La meilleure prévention supprime le risque à la source.",
+     "L'employeur consigne l'évaluation des risques dans le document unique."
+    ],
+    "cards": [
+     {
+      "id": "ps-1-c0",
+      "recto": "Définition d'un danger ?",
+      "verso": "Ce qui peut causer un dommage"
+     },
+     {
+      "id": "ps-1-c1",
+      "recto": "Meilleure prévention ?",
+      "verso": "Supprimer le risque"
+     },
+     {
+      "id": "ps-1-c2",
+      "recto": "Document d'évaluation des risques ?",
+      "verso": "Le document unique"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ps-1-q0",
+      "question": "Un salarié marche près d'un sol mouillé. C'est :",
+      "bonneReponse": "Une situation dangereuse",
+      "mauvaisesReponses": [
+       "Un dommage",
+       "Une prévention"
+      ],
+      "explication": "Il est exposé au danger, mais pas encore blessé."
+     },
+     {
+      "id": "ps-1-q1",
+      "question": "La première mesure à chercher est :",
+      "bonneReponse": "Éviter le risque",
+      "mauvaisesReponses": [
+       "Porter un équipement",
+       "Mettre une affiche"
+      ],
+      "explication": "L'équipement individuel vient après les protections collectives."
+     },
+     {
+      "id": "ps-1-q2",
+      "question": "Qui doit établir le document unique ?",
+      "bonneReponse": "L'employeur",
+      "mauvaisesReponses": [
+       "Le stagiaire",
+       "Le client"
+      ],
+      "explication": "C'est une obligation de l'employeur."
+     }
+    ]
+   },
+   {
+    "id": "ps-2",
+    "titre": "Le bruit au travail",
+    "points": [
+     "Le niveau sonore se mesure en décibels, dB(A).",
+     "L'exposition dépend du niveau et de la durée.",
+     "À partir de 80 dB(A) sur 8 heures, l'employeur doit agir.",
+     "À 85 dB(A), le port de protections auditives devient obligatoire.",
+     "La perte d'audition due au bruit est irréversible."
+    ],
+    "cards": [
+     {
+      "id": "ps-2-c0",
+      "recto": "Unité du niveau sonore ?",
+      "verso": "Le décibel"
+     },
+     {
+      "id": "ps-2-c1",
+      "recto": "Premier seuil d'action sur 8 h ?",
+      "verso": "80 dB(A)"
+     },
+     {
+      "id": "ps-2-c2",
+      "recto": "La surdité due au bruit est-elle réversible ?",
+      "verso": "Non"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ps-2-q0",
+      "question": "Le premier seuil d'action sur 8 h est de :",
+      "bonneReponse": "80 dB(A)",
+      "mauvaisesReponses": [
+       "50 dB(A)",
+       "120 dB(A)"
+      ],
+      "explication": "Dès 80 dB(A), information et protections mises à disposition."
+     },
+     {
+      "id": "ps-2-q1",
+      "question": "À 85 dB(A), les protections auditives sont :",
+      "bonneReponse": "Obligatoires",
+      "mauvaisesReponses": [
+       "Interdites",
+       "Inutiles"
+      ],
+      "explication": "C'est la valeur d'action supérieure."
+     },
+     {
+      "id": "ps-2-q2",
+      "question": "La meilleure action contre le bruit :",
+      "bonneReponse": "Le réduire à la source",
+      "mauvaisesReponses": [
+       "Parler plus fort",
+       "Travailler plus vite"
+      ],
+      "explication": "On traite d'abord la machine, puis on protège la personne."
+     }
+    ]
+   },
+   {
+    "id": "ps-3",
+    "titre": "Les gestes qui sauvent",
+    "points": [
+     "Hémorragie : appuyer fortement sur la plaie et faire alerter.",
+     "Victime inconsciente qui respire : position latérale de sécurité.",
+     "Adulte inconscient qui ne respire pas normalement : alerter, masser, utiliser un défibrillateur.",
+     "Chez l'adulte : 30 compressions puis 2 insufflations, si tu es formé.",
+     "Une formation PSC ou SST est indispensable pour bien pratiquer."
+    ],
+    "cards": [
+     {
+      "id": "ps-3-c0",
+      "recto": "Geste face à une hémorragie ?",
+      "verso": "Appuyer sur la plaie"
+     },
+     {
+      "id": "ps-3-c1",
+      "recto": "Inconscient qui respire ?",
+      "verso": "Position latérale de sécurité"
+     },
+     {
+      "id": "ps-3-c2",
+      "recto": "Rythme chez l'adulte ?",
+      "verso": "30 compressions, 2 insufflations"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ps-3-q0",
+      "question": "Une victime inconsciente respire normalement. Tu la mets :",
+      "bonneReponse": "Sur le côté (PLS)",
+      "mauvaisesReponses": [
+       "Assise",
+       "Debout"
+      ],
+      "explication": "Sur le côté, les voies respiratoires restent dégagées."
+     },
+     {
+      "id": "ps-3-q1",
+      "question": "Elle ne respire pas. Après l'alerte, tu dois :",
+      "bonneReponse": "Masser et utiliser un défibrillateur",
+      "mauvaisesReponses": [
+       "Lui donner à boire",
+       "Attendre qu'elle se réveille"
+      ],
+      "explication": "Chaque minute compte."
+     },
+     {
+      "id": "ps-3-q2",
+      "question": "Face à un saignement abondant :",
+      "bonneReponse": "Compression directe",
+      "mauvaisesReponses": [
+       "Laver longuement",
+       "Attendre"
+      ],
+      "explication": "Appuyer limite la perte de sang."
+     }
+    ]
+   },
+   {
+    "id": "ps-4",
+    "titre": "Prévenir les troubles musculo-squelettiques",
+    "points": [
+     "Les TMS touchent les muscles, tendons et articulations : dos, épaules, poignets.",
+     "Causes : gestes répétés, postures pénibles, charges lourdes, travail sur écran prolongé.",
+     "Prévention : régler son siège et son écran à hauteur des yeux, faire des pauses, varier les tâches.",
+     "Porter une charge : plier les jambes, garder le dos droit, tenir la charge près du corps."
+    ],
+    "cards": [
+     {
+      "id": "ps-4-c0",
+      "recto": "TMS veut dire :",
+      "verso": "Troubles musculo-squelettiques"
+     },
+     {
+      "id": "ps-4-c1",
+      "recto": "L'écran doit être :",
+      "verso": "À hauteur des yeux"
+     },
+     {
+      "id": "ps-4-c2",
+      "recto": "Pour porter une charge lourde :",
+      "verso": "Plier les jambes, dos droit"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ps-4-q0",
+      "question": "Un TMS peut toucher :",
+      "bonneReponse": "Le dos et les poignets",
+      "mauvaisesReponses": [
+       "Uniquement les pieds",
+       "Les cheveux"
+      ],
+      "explication": "Muscles, tendons et articulations sont concernés."
+     },
+     {
+      "id": "ps-4-q1",
+      "question": "La bonne posture devant un écran :",
+      "bonneReponse": "Écran à hauteur des yeux, dos soutenu",
+      "mauvaisesReponses": [
+       "Écran très bas, dos courbé",
+       "Debout sans bouger 4 heures"
+      ],
+      "explication": "On évite les postures pénibles prolongées."
+     },
+     {
+      "id": "ps-4-q2",
+      "question": "Pour soulever un carton lourd :",
+      "bonneReponse": "Plier les jambes et garder le dos droit",
+      "mauvaisesReponses": [
+       "Se pencher en avant jambes tendues",
+       "Tourner le dos en portant"
+      ],
+      "explication": "Les jambes font l'effort, pas le dos."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aa",
+  "nom": "Arts appliqués",
+  "icone": "🎨",
+  "lecons": [
+   {
+    "id": "aa-0",
+    "titre": "Couleur et contraste",
+    "points": [
+     "Primaires en impression : cyan, magenta, jaune.",
+     "Primaires à l'écran : rouge, vert, bleu.",
+     "Le noir et le blanc donnent le contraste le plus fort.",
+     "La hiérarchie guide l'œil : taille, graisse, espace."
+    ],
+    "cards": [
+     {
+      "id": "aa-0-c0",
+      "recto": "Primaires à l'écran ?",
+      "verso": "Rouge, vert, bleu"
+     },
+     {
+      "id": "aa-0-c1",
+      "recto": "Primaires en impression ?",
+      "verso": "Cyan, magenta, jaune"
+     },
+     {
+      "id": "aa-0-c2",
+      "recto": "Contraste maximal ?",
+      "verso": "Noir et blanc"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "aa-0-q0",
+      "question": "Un écran mélange :",
+      "bonneReponse": "Rouge, vert, bleu",
+      "mauvaisesReponses": [
+       "Cyan, magenta, jaune",
+       "Noir et gris"
+      ],
+      "explication": "L'écran émet de la lumière : synthèse additive."
+     },
+     {
+      "id": "aa-0-q1",
+      "question": "Le contraste le plus fort :",
+      "bonneReponse": "Noir et blanc",
+      "mauvaisesReponses": [
+       "Gris et blanc",
+       "Bleu et violet"
+      ],
+      "explication": "L'écart de luminosité est maximal."
+     },
+     {
+      "id": "aa-0-q2",
+      "question": "Pour mettre un titre en avant :",
+      "bonneReponse": "L'agrandir",
+      "mauvaisesReponses": [
+       "Le réduire",
+       "Le coller au texte"
+      ],
+      "explication": "La taille crée la hiérarchie."
+     }
+    ]
+   },
+   {
+    "id": "aa-1",
+    "titre": "La typographie",
+    "points": [
+     "Une police avec empattements (serif) a de petits traits au bout des lettres.",
+     "Une police sans empattements (sans serif) a des formes plus nettes.",
+     "La graisse désigne l'épaisseur des lettres.",
+     "Limite-toi à deux polices sur une affiche.",
+     "La lisibilité passe avant la décoration."
+    ],
+    "cards": [
+     {
+      "id": "aa-1-c0",
+      "recto": "Que signifie « serif » ?",
+      "verso": "Avec empattements"
+     },
+     {
+      "id": "aa-1-c1",
+      "recto": "Qu'est-ce que la graisse ?",
+      "verso": "L'épaisseur des lettres"
+     },
+     {
+      "id": "aa-1-c2",
+      "recto": "Nombre de polices conseillé ?",
+      "verso": "Deux au maximum"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "aa-1-q0",
+      "question": "Les empattements sont :",
+      "bonneReponse": "De petits traits au bout des lettres",
+      "mauvaisesReponses": [
+       "Les espaces entre lignes",
+       "Les couleurs du texte"
+      ],
+      "explication": "L'espace entre les lignes s'appelle l'interligne."
+     },
+     {
+      "id": "aa-1-q1",
+      "question": "Sur une affiche, mieux vaut :",
+      "bonneReponse": "Deux polices au maximum",
+      "mauvaisesReponses": [
+       "Six polices",
+       "Une par mot"
+      ],
+      "explication": "Trop de polices brouille la hiérarchie."
+     },
+     {
+      "id": "aa-1-q2",
+      "question": "La graisse d'un texte désigne :",
+      "bonneReponse": "Son épaisseur",
+      "mauvaisesReponses": [
+       "Sa hauteur de ligne",
+       "Sa couleur"
+      ],
+      "explication": "Léger, normal, gras : ce sont des graisses."
+     }
+    ]
+   },
+   {
+    "id": "aa-2",
+    "titre": "La composition",
+    "points": [
+     "La composition organise les éléments dans l'espace.",
+     "Règle des tiers : place le sujet sur les lignes qui coupent l'image en trois.",
+     "La symétrie donne une impression de stabilité.",
+     "L'asymétrie crée du mouvement.",
+     "Le vide fait respirer et met le sujet en valeur."
+    ],
+    "cards": [
+     {
+      "id": "aa-2-c0",
+      "recto": "Règle des tiers ?",
+      "verso": "Image coupée en trois dans les deux sens"
+     },
+     {
+      "id": "aa-2-c1",
+      "recto": "Effet de la symétrie ?",
+      "verso": "Stabilité"
+     },
+     {
+      "id": "aa-2-c2",
+      "recto": "Rôle du vide ?",
+      "verso": "Mettre en valeur et faire respirer"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "aa-2-q0",
+      "question": "La symétrie donne surtout une impression :",
+      "bonneReponse": "De stabilité",
+      "mauvaisesReponses": [
+       "De désordre",
+       "De vitesse"
+      ],
+      "explication": "Les deux côtés s'équilibrent."
+     },
+     {
+      "id": "aa-2-q1",
+      "question": "Avec la règle des tiers, le sujet se place :",
+      "bonneReponse": "Sur les lignes de tiers",
+      "mauvaisesReponses": [
+       "Toujours dans un coin",
+       "Hors du cadre"
+      ],
+      "explication": "Les intersections attirent le regard."
+     },
+     {
+      "id": "aa-2-q2",
+      "question": "Le vide dans une affiche :",
+      "bonneReponse": "Met le sujet en valeur",
+      "mauvaisesReponses": [
+       "Est toujours une erreur",
+       "Doit être rempli"
+      ],
+      "explication": "Tout remplir noie l'information."
+     }
+    ]
+   },
+   {
+    "id": "aa-3",
+    "titre": "Logo et identité visuelle",
+    "points": [
+     "Un logo identifie une marque ou une organisation.",
+     "Le logotype est un nom dessiné ; le pictogramme est un symbole.",
+     "Un bon logo est simple et reconnaissable.",
+     "Il doit rester lisible en petit et en noir et blanc.",
+     "La charte graphique fixe couleurs, polices et règles d'usage."
+    ],
+    "cards": [
+     {
+      "id": "aa-3-c0",
+      "recto": "Logotype ?",
+      "verso": "Un nom dessiné"
+     },
+     {
+      "id": "aa-3-c1",
+      "recto": "Document qui fixe les règles visuelles ?",
+      "verso": "La charte graphique"
+     },
+     {
+      "id": "aa-3-c2",
+      "recto": "Qualité principale d'un logo ?",
+      "verso": "La simplicité"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "aa-3-q0",
+      "question": "La charte graphique fixe :",
+      "bonneReponse": "Les règles d'usage visuel",
+      "mauvaisesReponses": [
+       "Les salaires",
+       "Les horaires"
+      ],
+      "explication": "Elle garde l'identité cohérente partout."
+     },
+     {
+      "id": "aa-3-q1",
+      "question": "Un bon logo doit :",
+      "bonneReponse": "Rester lisible en petit",
+      "mauvaisesReponses": [
+       "Avoir un maximum de détails",
+       "Changer chaque semaine"
+      ],
+      "explication": "Les détails disparaissent à petite taille."
+     },
+     {
+      "id": "aa-3-q2",
+      "question": "Un symbole sans texte est un :",
+      "bonneReponse": "Pictogramme",
+      "mauvaisesReponses": [
+       "Logotype",
+       "Slogan"
+      ],
+      "explication": "Le logotype, lui, repose sur les lettres."
+     }
+    ]
+   },
+   {
+    "id": "aa-4",
+    "titre": "Photographie et cadrage",
+    "points": [
+     "Le cadrage choisit ce qui entre dans l'image : plan large, plan moyen, gros plan.",
+     "La règle des tiers : placer le sujet sur une ligne imaginaire qui divise l'image en trois.",
+     "La lumière crée l'ambiance : douce le matin, dure à midi, chaude le soir.",
+     "Le point de vue change le sens : en plongée on écrase le sujet, en contre-plongée on le grandit."
+    ],
+    "cards": [
+     {
+      "id": "aa-4-c0",
+      "recto": "Un gros plan montre :",
+      "verso": "Un détail ou un visage de près"
+     },
+     {
+      "id": "aa-4-c1",
+      "recto": "La règle des tiers sert à :",
+      "verso": "Composer une image équilibrée"
+     },
+     {
+      "id": "aa-4-c2",
+      "recto": "En contre-plongée, le sujet paraît :",
+      "verso": "Plus grand, impressionnant"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "aa-4-q0",
+      "question": "Photographier un visage de très près, c'est :",
+      "bonneReponse": "Un gros plan",
+      "mauvaisesReponses": [
+       "Un plan large",
+       "Une plongée"
+      ],
+      "explication": "Le gros plan isole un détail."
+     },
+     {
+      "id": "aa-4-q1",
+      "question": "La contre-plongée, c'est photographier :",
+      "bonneReponse": "D'en bas vers le haut",
+      "mauvaisesReponses": [
+       "D'en haut vers le bas",
+       "De très loin"
+      ],
+      "explication": "Le sujet paraît plus grand et puissant."
+     },
+     {
+      "id": "aa-4-q2",
+      "question": "La règle des tiers consiste à :",
+      "bonneReponse": "Placer le sujet sur une ligne de tiers",
+      "mauvaisesReponses": [
+       "Prendre trois photos",
+       "Couper l'image en trois morceaux"
+      ],
+      "explication": "L'image devient plus équilibrée qu'avec le sujet centré."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ag",
+  "nom": "AGORA pro",
+  "icone": "💼",
+  "lecons": [
+   {
+    "id": "ag-0",
+    "titre": "Lire une facture",
+    "points": [
+     "HT : hors taxes. TTC : toutes taxes comprises.",
+     "TVA = montant HT × taux.",
+     "TTC = HT × (1 + taux). Au taux de 20 % : HT × 1,2.",
+     "Pour retrouver le HT : TTC ÷ 1,2."
+    ],
+    "cards": [
+     {
+      "id": "ag-0-c0",
+      "recto": "Que signifie TTC ?",
+      "verso": "Toutes taxes comprises"
+     },
+     {
+      "id": "ag-0-c1",
+      "recto": "TTC avec TVA à 20 % ?",
+      "verso": "HT × 1,2"
+     },
+     {
+      "id": "ag-0-c2",
+      "recto": "Retrouver le HT depuis le TTC à 20 % ?",
+      "verso": "TTC ÷ 1,2"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ag-0-q0",
+      "question": "100 € HT, TVA 20 %. TTC ?",
+      "bonneReponse": "120 €",
+      "mauvaisesReponses": [
+       "100,20 €",
+       "80 €"
+      ],
+      "explication": "100 × 1,2 = 120."
+     },
+     {
+      "id": "ag-0-q1",
+      "question": "240 € TTC, TVA 20 %. HT ?",
+      "bonneReponse": "200 €",
+      "mauvaisesReponses": [
+       "192 €",
+       "288 €"
+      ],
+      "explication": "240 ÷ 1,2 = 200. Retirer 20 % du TTC (192) est l'erreur classique."
+     },
+     {
+      "id": "ag-0-q2",
+      "question": "TVA sur 50 € HT à 20 % :",
+      "bonneReponse": "10 €",
+      "mauvaisesReponses": [
+       "20 €",
+       "60 €"
+      ],
+      "explication": "50 × 0,20 = 10. 60 € est le TTC."
+     }
+    ]
+   },
+   {
+    "id": "ag-1",
+    "titre": "Le courrier professionnel",
+    "points": [
+     "L'en-tête identifie l'expéditeur ; puis viennent destinataire, lieu et date.",
+     "L'objet résume le but du courrier en quelques mots.",
+     "On signale les pièces jointes par la mention P.J.",
+     "Le corps : contexte, demande ou information, puis conclusion.",
+     "La formule de politesse reprend le titre utilisé au début."
+    ],
+    "cards": [
+     {
+      "id": "ag-1-c0",
+      "recto": "Que signifie P.J. ?",
+      "verso": "Pièce jointe"
+     },
+     {
+      "id": "ag-1-c1",
+      "recto": "Rôle de l'objet ?",
+      "verso": "Résumer le but du courrier"
+     },
+     {
+      "id": "ag-1-c2",
+      "recto": "Qui est le destinataire ?",
+      "verso": "La personne qui reçoit le courrier"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ag-1-q0",
+      "question": "L'objet d'un courrier sert à :",
+      "bonneReponse": "Résumer son but",
+      "mauvaisesReponses": [
+       "Signer",
+       "Indiquer le prix du timbre"
+      ],
+      "explication": "Le lecteur doit comprendre tout de suite de quoi il s'agit."
+     },
+     {
+      "id": "ag-1-q1",
+      "question": "La mention P.J. signale :",
+      "bonneReponse": "Un document joint",
+      "mauvaisesReponses": [
+       "Un paiement reçu",
+       "Une signature"
+      ],
+      "explication": "P.J. : pièce jointe."
+     },
+     {
+      "id": "ag-1-q2",
+      "question": "Le courrier commence par « Madame ». La formule finale reprend :",
+      "bonneReponse": "Madame",
+      "mauvaisesReponses": [
+       "Monsieur",
+       "Salut"
+      ],
+      "explication": "On reprend exactement la même civilité."
+     }
+    ]
+   },
+   {
+    "id": "ag-2",
+    "titre": "Le bulletin de paie",
+    "points": [
+     "Salaire brut : salaire avant retrait des cotisations.",
+     "Brut − cotisations salariales = net avant impôt (version simplifiée).",
+     "L'impôt est retiré par le prélèvement à la source.",
+     "Durée légale à temps plein : 35 heures par semaine.",
+     "Sauf accord différent : heures supplémentaires majorées de 25 % (8 premières) puis 50 %."
+    ],
+    "cards": [
+     {
+      "id": "ag-2-c0",
+      "recto": "Brut − cotisations salariales ?",
+      "verso": "Net avant impôt"
+     },
+     {
+      "id": "ag-2-c1",
+      "recto": "Durée légale hebdomadaire ?",
+      "verso": "35 heures"
+     },
+     {
+      "id": "ag-2-c2",
+      "recto": "Majoration légale des premières heures sup ?",
+      "verso": "25 %"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ag-2-q0",
+      "question": "Brut 2 000 €, cotisations salariales 440 €. Net avant impôt ?",
+      "bonneReponse": "1 560 €",
+      "mauvaisesReponses": [
+       "2 440 €",
+       "1 440 €"
+      ],
+      "explication": "2 000 − 440 = 1 560. Les cotisations se retirent."
+     },
+     {
+      "id": "ag-2-q1",
+      "question": "Une heure payée 12 € majorée de 25 % vaut :",
+      "bonneReponse": "15 €",
+      "mauvaisesReponses": [
+       "12,25 €",
+       "18 €"
+      ],
+      "explication": "12 × 1,25 = 15."
+     },
+     {
+      "id": "ag-2-q2",
+      "question": "La durée légale du travail à temps plein est de :",
+      "bonneReponse": "35 h par semaine",
+      "mauvaisesReponses": [
+       "39 h par semaine",
+       "48 h par semaine"
+      ],
+      "explication": "48 h est un maximum hebdomadaire, pas la durée légale."
+     }
+    ]
+   },
+   {
+    "id": "ag-3",
+    "titre": "Les documents commerciaux",
+    "points": [
+     "Le devis annonce le prix avant l'accord du client.",
+     "Le bon de commande formalise la commande.",
+     "Le bon de livraison accompagne la marchandise.",
+     "La facture réclame le paiement et constate la vente.",
+     "Ordre habituel : devis, commande, livraison, facture."
+    ],
+    "cards": [
+     {
+      "id": "ag-3-c0",
+      "recto": "Document avant l'accord du client ?",
+      "verso": "Le devis"
+     },
+     {
+      "id": "ag-3-c1",
+      "recto": "Document qui accompagne la marchandise ?",
+      "verso": "Le bon de livraison"
+     },
+     {
+      "id": "ag-3-c2",
+      "recto": "Document qui réclame le paiement ?",
+      "verso": "La facture"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ag-3-q0",
+      "question": "Quel document vient en premier ?",
+      "bonneReponse": "Le devis",
+      "mauvaisesReponses": [
+       "La facture",
+       "Le bon de livraison"
+      ],
+      "explication": "Le client doit connaître le prix avant de s'engager."
+     },
+     {
+      "id": "ag-3-q1",
+      "question": "À la réception d'un colis, on contrôle avec :",
+      "bonneReponse": "Le bon de livraison",
+      "mauvaisesReponses": [
+       "Le devis d'un autre client",
+       "Le bulletin de paie"
+      ],
+      "explication": "On compare ce qui est reçu avec ce qui est annoncé."
+     },
+     {
+      "id": "ag-3-q2",
+      "question": "La facture sert à :",
+      "bonneReponse": "Demander le paiement",
+      "mauvaisesReponses": [
+       "Proposer un prix",
+       "Commander"
+      ],
+      "explication": "Proposer un prix, c'est le rôle du devis."
+     }
+    ]
+   },
+   {
+    "id": "ag-4",
+    "titre": "Accueillir et orienter un usager",
+    "points": [
+     "Accueillir : saluer, sourire, se présenter, puis écouter la demande sans couper la parole.",
+     "Reformuler pour vérifier : « Si j'ai bien compris, vous souhaitez… »",
+     "Orienter : donner le bon service, le bureau, les horaires et les documents à apporter.",
+     "Clore l'échange : vérifier que la personne a tout compris et la saluer poliment."
+    ],
+    "cards": [
+     {
+      "id": "ag-4-c0",
+      "recto": "La première étape de l'accueil ?",
+      "verso": "Saluer et écouter la demande"
+     },
+     {
+      "id": "ag-4-c1",
+      "recto": "Reformuler sert à :",
+      "verso": "Vérifier qu'on a bien compris"
+     },
+     {
+      "id": "ag-4-c2",
+      "recto": "Orienter un usager, c'est lui donner :",
+      "verso": "Le bon service et les infos pratiques"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "ag-4-q0",
+      "question": "Un usager arrive, tu commences par :",
+      "bonneReponse": "Le saluer et écouter sa demande",
+      "mauvaisesReponses": [
+       "Lui donner un formulaire sans parler",
+       "Le faire attendre sans rien dire"
+      ],
+      "explication": "L'accueil commence par le contact humain."
+     },
+     {
+      "id": "ag-4-q1",
+      "question": "« Si j'ai bien compris, vous souhaitez… » c'est :",
+      "bonneReponse": "Une reformulation",
+      "mauvaisesReponses": [
+       "Un refus",
+       "Une conclusion"
+      ],
+      "explication": "Elle vérifie la demande avant de traiter."
+     },
+     {
+      "id": "ag-4-q2",
+      "question": "Pour bien orienter, il faut indiquer :",
+      "bonneReponse": "Le service, le lieu et les documents nécessaires",
+      "mauvaisesReponses": [
+       "Uniquement le nom du directeur",
+       "Rien, il trouvera tout seul"
+      ],
+      "explication": "L'usager doit repartir avec des infos complètes."
+     }
+    ]
+   }
+  ]
+ }
+]
