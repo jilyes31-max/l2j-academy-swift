@@ -94,6 +94,17 @@ extension View {
         #endif
     }
 
+    /// Contraste élevé : `legibilityWeight` n'existe que sur iOS ;
+    /// sur Mac, on épaissit le texte via le poids de police.
+    @ViewBuilder
+    func highContrastText(_ enabled: Bool) -> some View {
+        #if os(iOS)
+        legibilityWeight(enabled ? .bold : .regular)
+        #else
+        fontWeight(enabled ? .semibold : .regular)
+        #endif
+    }
+
     @ViewBuilder
     func noAutocapitalization() -> some View {
         #if os(iOS)
