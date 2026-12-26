@@ -139,16 +139,8 @@ struct SettingsView: View {
 }
 
 private extension View {
-    /// Roue heures/minutes Apple sur iPhone, sélecteur graphique Apple sur Mac.
-    @ViewBuilder
+    /// Sélecteur compact Apple : bouton heure qui ouvre la petite fenêtre par-dessus, sur iPhone comme sur Mac.
     func reminderTimePickerStyle() -> some View {
-        #if os(iOS)
-        self.datePickerStyle(.wheel)
-            .labelsHidden()
-            .frame(maxWidth: .infinity)
-        #else
-        self.datePickerStyle(.graphical)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        #endif
+        self.datePickerStyle(.compact)
     }
 }
