@@ -13,7 +13,7 @@ struct SubjectView: View {
                         Text(subject.nom).font(.title2.weight(.bold))
                         Text("\(Int(store.progress(of: subject) * 100)) % terminé · \(subject.lecons.count) leçons")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .secondaryText()
                     }
                     Spacer()
                 }
@@ -34,12 +34,12 @@ struct SubjectView: View {
                                     .multilineTextAlignment(.leading)
                                 Text("\(lesson.quiz.count) questions · \(lesson.cards.count) flashcards")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .secondaryText()
                             }
                             Spacer()
                             Image(systemName: "chevron.right")
                                 .font(.footnote.weight(.bold))
-                                .foregroundStyle(.secondary)
+                                .secondaryText()
                         }
                         .padding(16)
                         .glassCard(cornerRadius: 20, interactive: true)

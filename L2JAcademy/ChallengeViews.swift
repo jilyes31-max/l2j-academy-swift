@@ -13,7 +13,7 @@ struct DailyChallengeView: View {
                         Text("Défi du jour fait ✓").font(.title2.weight(.bold))
                         Text("\(score)/5").font(.system(size: 56, weight: .bold)).monospacedDigit()
                         Text("+25 XP déjà gagnés. Nouveau défi demain.")
-                            .foregroundStyle(.secondary)
+                            .secondaryText()
                             .multilineTextAlignment(.center)
                         Button("Refaire pour m'entraîner (sans XP)") { replay = true }
                             .font(.headline)
@@ -65,7 +65,7 @@ struct ReviewsView: View {
                              ? "Zéro erreur" : "Rien à réviser aujourd'hui")
                             .font(.title2.weight(.bold))
                         Text(emptyText)
-                            .foregroundStyle(.secondary)
+                            .secondaryText()
                             .multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity)
@@ -79,7 +79,7 @@ struct ReviewsView: View {
                         Text("\(store.dueReviews.count) erreur\(store.dueReviews.count > 1 ? "s" : "") à réviser aujourd'hui")
                             .font(.title3.weight(.bold))
                         Text("Répétition espacée : J+1, puis J+3, puis J+7. Après ça, l'erreur est effacée.")
-                            .font(.subheadline).foregroundStyle(.secondary)
+                            .font(.subheadline).secondaryText()
                         ForEach(store.dueReviews) { context in
                             HStack(spacing: 12) {
                                 Text(context.subject.icone).font(.system(size: 26))
@@ -88,11 +88,11 @@ struct ReviewsView: View {
                                         .font(.headline)
                                         .multilineTextAlignment(.leading)
                                     Text(context.question.question)
-                                        .font(.caption).foregroundStyle(.secondary)
+                                        .font(.caption).secondaryText()
                                         .multilineTextAlignment(.leading)
                                     if let item = store.reviewItem(for: context.question) {
                                         Text("Étape J+\([1, 3, 7][min(item.stage, 2)]) · ratée \(item.count) fois")
-                                            .font(.caption2).foregroundStyle(.secondary)
+                                            .font(.caption2).secondaryText()
                                     }
                                 }
                                 Spacer()
@@ -145,7 +145,7 @@ struct QuestionRunnerView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 if questions.isEmpty {
-                    Text("Aucune question.").foregroundStyle(.secondary)
+                    Text("Aucune question.").secondaryText()
                 } else if finished {
                     resultView
                 } else {
@@ -160,14 +160,14 @@ struct QuestionRunnerView: View {
         let q = context.question
         return VStack(alignment: .leading, spacing: 14) {
             Text(title).font(.title2.weight(.bold))
-            Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
+            Text(subtitle).font(.subheadline).secondaryText()
             ProgressView(value: Double(index + (picked == nil ? 0 : 1)),
                          total: Double(questions.count))
                 .tint(.primary)
             Text("\(context.subject.nom) · \(context.lesson.titre)")
-                .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                .font(.caption.weight(.semibold)).secondaryText()
             Text("Question \(index + 1) sur \(questions.count)")
-                .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                .font(.caption.weight(.semibold)).secondaryText()
             Text(q.question).font(.title3.weight(.bold))
 
             ForEach(q.reponsesMelangees, id: \.self) { reponse in
@@ -195,7 +195,7 @@ struct QuestionRunnerView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(picked == q.bonneReponse ? "Bonne réponse" : "Pas tout à fait, elle revient demain")
                         .font(.headline)
-                    Text(q.explication).font(.subheadline).foregroundStyle(.secondary)
+                    Text(q.explication).font(.subheadline).secondaryText()
                 }
                 .padding(16)
                 .glassCard(cornerRadius: 18)
@@ -223,11 +223,11 @@ struct QuestionRunnerView: View {
             Text("\(score)/\(questions.count)")
                 .font(.system(size: 56, weight: .bold)).monospacedDigit()
             Text(score == questions.count ? "Sans faute." : finishLabel)
-                .foregroundStyle(.secondary)
+                .secondaryText()
                 .multilineTextAlignment(.center)
             if store.dueReviews.count > 0 {
                 Text("Il te reste \(store.dueReviews.count) révision(s) pour aujourd'hui, dans Révisions.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).secondaryText()
                     .multilineTextAlignment(.center)
             }
         }

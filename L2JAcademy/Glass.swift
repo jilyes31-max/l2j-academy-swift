@@ -6,12 +6,40 @@ import AppKit
 /// Liquid Glass natif iOS/macOS 26 (`glassEffect`) quand il est disponible,
 /// sinon verre dépoli classique (`.ultraThinMaterial`).
 /// Noir et blanc uniquement, aucune couleur.
+/// Préférences d'accessibilité partagées dans toute l'app (Mac + iPhone).
+private struct HighContrastKey: EnvironmentKey { static let defaultValue = false }
+private struct BigTextKey: EnvironmentKey { static let defaultValue = false }
+
+extension EnvironmentValues {
+    var highContrast: Bool {
+        get { self[HighContrastKey.self] }
+        set { self[HighContrastKey.self] = newValue }
+    }
+    var bigText: Bool {
+        get { self[BigTextKey.self] }
+        set { self[BigTextKey.self] = newValue }
+    }
+}
+
 struct GlassCard: ViewModifier {
     var cornerRadius: CGFloat = 24
     var interactive: Bool = false
+    @Environment(\.highContrast) private var highContrast
 
     @ViewBuilder
     func body(content: GlassCard.Content) -> some View {
+        card(content)
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius)
+                    .strokeBorder(
+                        Color.primary.opacity(highContrast ? 0.9 : 0.18),
+                        lineWidth: highContrast ? 2 : 0.5
+                    )
+            )
+    }
+
+    @ViewBuilder
+    private func card(_ content: GlassCard.Content) -> some View {
         #if compiler(>=6.2)
         if #available(iOS 26.0, macOS 26.0, *) {
             if interactive {
@@ -30,10 +58,14 @@ struct GlassCard: ViewModifier {
     private func fallback(_ content: GlassCard.Content) -> some View {
         content
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius))
-            .overlay(
-                RoundedRectangle(cornerRadius: cornerRadius)
-                    .strokeBorder(Color.primary.opacity(0.18), lineWidth: 0.5)
-            )
+    }
+}
+
+/// Texte secondaire : gris normal, presque blanc/noir en contraste élevé.
+struct SecondaryText: ViewModifier {
+    @Environment(\.highContrast) private var highContrast
+    func body(content: Content) -> some View {
+        content.foregroundStyle(highContrast ? Color.primary.opacity(0.95) : Color.secondary)
     }
 }
 
@@ -94,14 +126,26 @@ extension View {
         #endif
     }
 
+    func secondaryText() -> some View { modifier(SecondaryText()) }
+
+    /// Applique contraste élevé + texte plus grand à toute une hiérarchie.
+    func accessibilityPrefs(highContrast: Bool, bigText: Bool) -> some View {
+        self
+            .environment(\.highContrast, highContrast)
+            .environment(\.bigText, bigText)
+            .highContrastText(highContrast)
+            .dynamicTypeSize(bigText ? .accessibility2 : .large)
+    }
+
     /// Contraste élevé : `legibilityWeight` n'existe que sur iOS ;
     /// sur Mac, on épaissit le texte via le poids de police.
     @ViewBuilder
     func highContrastText(_ enabled: Bool) -> some View {
         #if os(iOS)
         legibilityWeight(enabled ? .bold : .regular)
+            .fontWeight(enabled ? .semibold : .regular)
         #else
-        fontWeight(enabled ? .semibold : .regular)
+        fontWeight(enabled ? .bold : .regular)
         #endif
     }
 

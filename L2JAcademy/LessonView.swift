@@ -96,7 +96,7 @@ struct QuizView: View {
                 .tint(.primary)
             Text("Question \(index + 1) sur \(lesson.quiz.count)")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .secondaryText()
             Text(q.question).font(.title3.weight(.bold))
 
             ForEach(q.reponsesMelangees, id: \.self) { reponse in
@@ -124,7 +124,7 @@ struct QuizView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(picked == q.bonneReponse ? "Bonne réponse · +10 XP" : "Pas tout à fait, elle revient demain en révision")
                         .font(.headline)
-                    Text(q.explication).font(.subheadline).foregroundStyle(.secondary)
+                    Text(q.explication).font(.subheadline).secondaryText()
                 }
                 .padding(16)
                 .glassCard(cornerRadius: 18)
@@ -148,7 +148,7 @@ struct QuizView: View {
                 .font(.system(size: 56, weight: .bold))
                 .monospacedDigit()
             Text(score == lesson.quiz.count ? "Sans faute." : "Revois la leçon et réessaie.")
-                .foregroundStyle(.secondary)
+                .secondaryText()
             Button("Recommencer le quiz") {
                 index = 0; score = 0; picked = nil
             }
@@ -181,12 +181,12 @@ struct FlashcardsView: View {
     var body: some View {
         VStack(spacing: 18) {
             if lesson.cards.isEmpty {
-                Text("Aucune flashcard.").foregroundStyle(.secondary)
+                Text("Aucune flashcard.").secondaryText()
             } else {
                 let card = lesson.cards[index]
                 Text("Carte \(index + 1) sur \(lesson.cards.count)")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .secondaryText()
 
                 Button {
                     withAnimation(.spring(duration: 0.45)) { flipped.toggle() }
@@ -194,14 +194,14 @@ struct FlashcardsView: View {
                     VStack(spacing: 12) {
                         Text(flipped ? "RÉPONSE" : "QUESTION")
                             .font(.caption.weight(.bold))
-                            .foregroundStyle(.secondary)
+                            .secondaryText()
                             .tracking(1.5)
                         Text(flipped ? card.verso : card.recto)
                             .font(.title3.weight(.semibold))
                             .multilineTextAlignment(.center)
                         Text(flipped ? "Touche pour revenir" : "Touche pour voir la réponse")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .secondaryText()
                     }
                     .frame(maxWidth: .infinity, minHeight: 240)
                     .padding(24)

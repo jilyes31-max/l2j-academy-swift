@@ -11,7 +11,7 @@ struct ProfileView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("L2J ACADEMY")
                                 .font(.caption.weight(.bold))
-                                .foregroundStyle(.secondary)
+                                .secondaryText()
                                 .tracking(1.5)
                             Text("Profil").font(.largeTitle.weight(.bold))
                         }
@@ -49,7 +49,7 @@ struct ProfileView: View {
     private func stat(_ value: String, _ label: String) -> some View {
         VStack(spacing: 2) {
             Text(value).font(.title3.weight(.bold)).monospacedDigit()
-            Text(label).font(.caption).foregroundStyle(.secondary)
+            Text(label).font(.caption).secondaryText()
         }
         .frame(maxWidth: .infinity)
     }
@@ -61,17 +61,17 @@ struct ProfileView: View {
                     .font(.headline)
                 Spacer()
                 Text("\(store.state.xp) XP")
-                    .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
+                    .font(.subheadline).secondaryText().monospacedDigit()
             }
             ProgressView(value: store.levelProgress).tint(.primary)
             if let next = store.nextLevel {
                 Text("\(next.xp - store.state.xp) XP avant le niveau \(store.levelIndex + 2) · \(next.nom)")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).secondaryText()
             } else {
-                Text("Niveau maximum.").font(.caption).foregroundStyle(.secondary)
+                Text("Niveau maximum.").font(.caption).secondaryText()
             }
             Text("Meilleure série : \(store.state.bestStreak) jours · Questions réussies : \(store.state.questionsWon.count)")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).secondaryText()
         }
         .padding(16)
         .glassCard()
@@ -143,7 +143,7 @@ struct ProfileView: View {
                 Text("Badges").font(.headline)
                 Spacer()
                 Text("\(badges.filter(\.earned).count)/\(badges.count)")
-                    .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
+                    .font(.subheadline).secondaryText().monospacedDigit()
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)],
                       spacing: 12) {
@@ -157,7 +157,7 @@ struct ProfileView: View {
                             .multilineTextAlignment(.center)
                         Text(badge.earned ? "Gagné ✓" : badge.condition)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .secondaryText()
                             .multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity, minHeight: 112)
@@ -188,7 +188,7 @@ struct ProfileView: View {
                         ProgressView(value: store.progress(of: subject)).tint(.primary)
                     }
                     Text("\(Int(store.progress(of: subject) * 100)) %")
-                        .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                        .font(.caption).secondaryText().monospacedDigit()
                         .frame(width: 44, alignment: .trailing)
                 }
             }
@@ -204,21 +204,21 @@ struct ProfileView: View {
                 Text("Défi du jour")
                 Spacer()
                 Text(store.dailyDoneToday ? "Fait ✓ · \(store.dailyScoreToday ?? 0)/5" : "Pas encore · +25 XP")
-                    .foregroundStyle(.secondary)
+                    .secondaryText()
             }
             Divider()
             HStack {
                 Text("Révisions dues")
                 Spacer()
                 Text("\(store.dueReviews.count)")
-                    .foregroundStyle(.secondary).monospacedDigit()
+                    .secondaryText().monospacedDigit()
             }
             Divider()
             HStack {
                 Text("Révisions réussies")
                 Spacer()
                 Text("\(store.state.reviewsWon)")
-                    .foregroundStyle(.secondary).monospacedDigit()
+                    .secondaryText().monospacedDigit()
             }
         }
         .padding(16)
@@ -234,11 +234,11 @@ struct ProfileView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Réglages").font(.headline)
                     Text("Apparence, notifications, accessibilité")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).secondaryText()
                 }
                 Spacer()
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.bold)).foregroundStyle(.secondary)
+                    .font(.footnote.weight(.bold)).secondaryText()
             }
             .padding(16)
             .glassCard(interactive: true)

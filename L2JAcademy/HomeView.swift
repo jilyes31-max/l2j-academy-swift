@@ -57,13 +57,13 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("L2J ACADEMY")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(.secondary)
+                    .secondaryText()
                     .tracking(1.5)
                 Text("Bonjour L2J")
                     .font(.largeTitle.weight(.bold))
                 Text("Réussir la Terminale Bac Pro")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .secondaryText()
             }
             Spacer()
             ThemeButton()
@@ -86,7 +86,7 @@ struct HomeView: View {
                 Image(systemName: icon)
                 Text(value).font(.title2.weight(.bold)).monospacedDigit()
             }
-            Text(label).font(.caption).foregroundStyle(.secondary)
+            Text(label).font(.caption).secondaryText()
         }
         .frame(maxWidth: .infinity)
     }
@@ -100,18 +100,18 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Continuer à apprendre")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .secondaryText()
                     Text(lesson.titre)
                         .font(.headline)
                         .multilineTextAlignment(.leading)
                     Text(subject.nom)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .secondaryText()
                 }
                 Spacer()
                 Image(systemName: "chevron.right")
                     .font(.footnote.weight(.bold))
-                    .foregroundStyle(.secondary)
+                    .secondaryText()
             }
             .padding(16)
             .glassCard(interactive: true)
@@ -121,7 +121,7 @@ struct HomeView: View {
 
     private var searchField: some View {
         HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            Image(systemName: "magnifyingglass").secondaryText()
             TextField("Rechercher une matière ou une leçon", text: $search)
                 .noAutocapitalization()
                 .autocorrectionDisabled()
@@ -130,7 +130,7 @@ struct HomeView: View {
                 Button {
                     search = ""
                 } label: {
-                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                    Image(systemName: "xmark.circle.fill").secondaryText()
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Effacer la recherche")
@@ -175,12 +175,12 @@ struct HomeView: View {
             Image(systemName: icon).font(.title3).frame(width: 34)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline).multilineTextAlignment(.leading)
-                Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
+                Text(subtitle).font(.subheadline).secondaryText()
                     .multilineTextAlignment(.leading)
             }
             Spacer()
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.bold)).foregroundStyle(.secondary)
+                .font(.footnote.weight(.bold)).secondaryText()
         }
         .padding(16)
         .glassCard(interactive: true)
@@ -192,11 +192,11 @@ struct HomeView: View {
                 Text("Résultats").font(.title3.weight(.bold))
                 Spacer()
                 Text("\(filtered.count + lessonResults.count) résultat\(filtered.count + lessonResults.count > 1 ? "s" : "")")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).secondaryText()
             }
             if filtered.isEmpty && lessonResults.isEmpty {
                 Text("Rien trouvé. Essaie un autre mot.")
-                    .foregroundStyle(.secondary)
+                    .secondaryText()
                     .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .glassCard()
@@ -227,12 +227,12 @@ struct HomeView: View {
             Text(icon).font(.system(size: 30))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline).multilineTextAlignment(.leading)
-                Text(subtitle).font(.caption).foregroundStyle(.secondary)
+                Text(subtitle).font(.caption).secondaryText()
                     .multilineTextAlignment(.leading)
             }
             Spacer()
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.bold)).foregroundStyle(.secondary)
+                .font(.footnote.weight(.bold)).secondaryText()
         }
         .padding(16)
         .glassCard(cornerRadius: 20, interactive: true)
@@ -244,7 +244,7 @@ struct HomeView: View {
                 Text("Mes matières").font(.title3.weight(.bold))
                 Spacer()
                 Text("\(Content.subjects.count) matières")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).secondaryText()
             }
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 14),
                                 GridItem(.flexible(), spacing: 14),
@@ -261,7 +261,7 @@ struct HomeView: View {
                                 .lineLimit(2)
                             Text("\(Int(store.progress(of: subject) * 100)) %")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .secondaryText()
                                 .monospacedDigit()
                         }
                         .frame(maxWidth: .infinity, minHeight: 118)

@@ -9,8 +9,7 @@ struct L2JAcademyApp: App {
         ContentView()
             .environmentObject(store)
             .preferredColorScheme(store.state.lightMode ? .light : .dark)
-            .highContrastText(store.state.highContrast)
-            .dynamicTypeSize(store.state.bigText ? .accessibility1 : .large)
+            .accessibilityPrefs(highContrast: store.state.highContrast, bigText: store.state.bigText)
             .task { store.refreshReminders() }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { store.refreshReminders() }
@@ -29,6 +28,7 @@ struct L2JAcademyApp: App {
             SettingsView()
                 .environmentObject(store)
                 .preferredColorScheme(store.state.lightMode ? .light : .dark)
+                .accessibilityPrefs(highContrast: store.state.highContrast, bigText: store.state.bigText)
                 .frame(width: 560, height: 640)
         }
     }
