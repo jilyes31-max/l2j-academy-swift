@@ -74,6 +74,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 000000000000000000000023 /* Build configuration list for PBXNativeTarget "L2JAcademy" */;
 			buildPhases = (
+				00000000000000000000002C /* Decode App Icons */,
 				00000000000000000000001D /* Sources */,
 				00000000000000000000001F /* Frameworks */,
 				00000000000000000000001E /* Resources */,
@@ -86,6 +87,35 @@
 			productName = L2JAcademy;
 			productReference = 00000000000000000000001C /* L2JAcademy.app */;
 			productType = "com.apple.product-type.application";
+		};
+		00000000000000000000002C /* Decode App Icons */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/assets-b64/AppIcon-1024.png.b64",
+				"$(SRCROOT)/assets-b64/mac-icons/AppIcon-mac-16.png.b64",
+				"$(SRCROOT)/assets-b64/mac-icons/AppIcon-mac-32.png.b64",
+				"$(SRCROOT)/assets-b64/mac-icons/AppIcon-mac-64.png.b64",
+				"$(SRCROOT)/assets-b64/mac-icons/AppIcon-mac-128.png.b64",
+				"$(SRCROOT)/assets-b64/mac-icons/AppIcon-mac-256.png.b64",
+				"$(SRCROOT)/assets-b64/mac-icons/AppIcon-mac-512.png.b64",
+			);
+			name = "Decode App Icons";
+			outputPaths = (
+				"$(SRCROOT)/L2JAcademy/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+				"$(SRCROOT)/L2JAcademy/Assets.xcassets/AppIcon.appiconset/AppIcon-mac-16.png",
+				"$(SRCROOT)/L2JAcademy/Assets.xcassets/AppIcon.appiconset/AppIcon-mac-32.png",
+				"$(SRCROOT)/L2JAcademy/Assets.xcassets/AppIcon.appiconset/AppIcon-mac-64.png",
+				"$(SRCROOT)/L2JAcademy/Assets.xcassets/AppIcon.appiconset/AppIcon-mac-128.png",
+				"$(SRCROOT)/L2JAcademy/Assets.xcassets/AppIcon.appiconset/AppIcon-mac-256.png",
+				"$(SRCROOT)/L2JAcademy/Assets.xcassets/AppIcon.appiconset/AppIcon-mac-512.png",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nICON_DIR=\"$SRCROOT/L2JAcademy/Assets.xcassets/AppIcon.appiconset\"\nB64_DIR=\"$SRCROOT/assets-b64\"\nmkdir -p \"$ICON_DIR\" \"$DERIVED_FILE_DIR\"\ndecode_icon() {\n  src=\"$1\"\n  dst=\"$2\"\n  tmp=\"$DERIVED_FILE_DIR/$(basename \"$dst\").tmp\"\n  /usr/bin/base64 -D -i \"$src\" -o \"$tmp\"\n  if [ ! -f \"$dst\" ] || ! cmp -s \"$tmp\" \"$dst\"; then\n    cp \"$tmp\" \"$dst\"\n  fi\n}\ndecode_icon \"$B64_DIR/AppIcon-1024.png.b64\" \"$ICON_DIR/AppIcon-1024.png\"\nfor size in 16 32 64 128 256 512; do\n  decode_icon \"$B64_DIR/mac-icons/AppIcon-mac-$size.png.b64\" \"$ICON_DIR/AppIcon-mac-$size.png\"\ndone\n";
 		};
 		00000000000000000000001D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;

@@ -3,3 +3,6 @@ DerivedData/
 *.ipa
 .DS_Store
 xcuserdata/
+# Icônes générées au build depuis assets-b64/ (phase Xcode)
+L2JAcademy/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
+L2JAcademy/Assets.xcassets/AppIcon.appiconset/AppIcon-mac-*.png
