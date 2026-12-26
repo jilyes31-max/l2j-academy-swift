@@ -10,9 +10,9 @@ struct SubjectView: View {
                 HStack(spacing: 14) {
                     Text(subject.icone).font(.system(size: 44))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(subject.nom).font(.title2.weight(.bold))
+                        Text(subject.nom).appFont(.title2, weight: .bold)
                         Text("\(Int(store.progress(of: subject) * 100)) % terminé · \(subject.lecons.count) leçons")
-                            .font(.subheadline)
+                            .appFont(.subheadline)
                             .secondaryText()
                     }
                     Spacer()
@@ -27,18 +27,18 @@ struct SubjectView: View {
                         HStack(spacing: 12) {
                             Image(systemName: store.state.lessonsDone.contains(lesson.id)
                                   ? "checkmark.circle.fill" : "circle")
-                                .font(.title3)
+                                .appFont(.title3)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(lesson.titre)
-                                    .font(.headline)
+                                    .appFont(.headline)
                                     .multilineTextAlignment(.leading)
                                 Text("\(lesson.quiz.count) questions · \(lesson.cards.count) flashcards")
-                                    .font(.caption)
+                                    .appFont(.caption)
                                     .secondaryText()
                             }
                             Spacer()
                             Image(systemName: "chevron.right")
-                                .font(.footnote.weight(.bold))
+                                .appFont(.footnote, weight: .bold)
                                 .secondaryText()
                         }
                         .padding(16)

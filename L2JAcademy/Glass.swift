@@ -75,6 +75,68 @@ extension View {
     }
 }
 
+/// Styles de texte de l'app. `dynamicTypeSize` plafonne presque sur Mac,
+/// donc « Texte plus grand » applique une vraie échelle maison, bien visible,
+/// aux titres, lignes et cartes, sur Mac comme sur iPhone.
+enum AppTextStyle {
+    case largeTitle, title, title2, title3, headline, body
+    case subheadline, callout, footnote, caption, caption2
+
+    var baseSize: CGFloat {
+        #if os(macOS)
+        switch self {
+        case .largeTitle: return 26
+        case .title: return 22
+        case .title2: return 17
+        case .title3: return 15
+        case .headline, .body: return 13
+        case .subheadline, .callout: return 12
+        case .footnote: return 11
+        case .caption, .caption2: return 10
+        }
+        #else
+        switch self {
+        case .largeTitle: return 34
+        case .title: return 28
+        case .title2: return 22
+        case .title3: return 20
+        case .headline, .body: return 17
+        case .subheadline: return 15
+        case .callout: return 16
+        case .footnote: return 13
+        case .caption: return 12
+        case .caption2: return 11
+        }
+        #endif
+    }
+
+    var defaultWeight: Font.Weight {
+        self == .headline ? .semibold : .regular
+    }
+}
+
+struct AppFont: ViewModifier {
+    let style: AppTextStyle
+    var weight: Font.Weight? = nil
+    @Environment(\.bigText) private var bigText
+
+    func body(content: AppFont.Content) -> some View {
+        #if os(macOS)
+        let scale: CGFloat = bigText ? 1.55 : 1
+        #else
+        let scale: CGFloat = bigText ? 1.45 : 1
+        #endif
+        return content.font(.system(size: style.baseSize * scale,
+                                    weight: weight ?? style.defaultWeight))
+    }
+}
+
+extension View {
+    func appFont(_ style: AppTextStyle, weight: Font.Weight? = nil) -> some View {
+        modifier(AppFont(style: style, weight: weight))
+    }
+}
+
 /// Petit bouton rond verre lune/soleil, en haut à droite.
 struct ThemeButton: View {
     @EnvironmentObject private var store: ProgressStore
@@ -134,7 +196,14 @@ extension View {
             .environment(\.highContrast, highContrast)
             .environment(\.bigText, bigText)
             .highContrastText(highContrast)
-            .dynamicTypeSize(bigText ? .accessibility2 : .large)
+            .dynamicTypeSize(bigText ? .accessibility3 : .large)
+            // Texte sans style explicite (lignes Réglages, boutons…) :
+            // même échelle franche que `appFont`, sinon il ne grossit pas.
+            #if os(macOS)
+            .font(.system(size: bigText ? 20 : 13))
+            #else
+            .font(.system(size: bigText ? 25 : 17))
+            #endif
     }
 
     /// Contraste élevé : `legibilityWeight` n'existe que sur iOS ;

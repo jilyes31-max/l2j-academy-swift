@@ -39,13 +39,13 @@ struct LessonPointsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text(lesson.titre).font(.title2.weight(.bold))
+                Text(lesson.titre).appFont(.title2, weight: .bold)
                 ForEach(lesson.points, id: \.self) { point in
                     HStack(alignment: .top, spacing: 10) {
                         Image(systemName: "circle.fill")
                             .font(.system(size: 6))
                             .padding(.top, 7)
-                        Text(point).font(.body)
+                        Text(point).appFont(.body)
                         Spacer(minLength: 0)
                     }
                     .padding(16)
@@ -57,7 +57,7 @@ struct LessonPointsView: View {
                 } label: {
                     Text(store.state.lessonsDone.contains(lesson.id)
                          ? "Passer au quiz" : "J'ai compris, passer au quiz · +20 XP")
-                        .font(.headline)
+                        .appFont(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
                 }
@@ -95,9 +95,9 @@ struct QuizView: View {
                          total: Double(lesson.quiz.count))
                 .tint(.primary)
             Text("Question \(index + 1) sur \(lesson.quiz.count)")
-                .font(.caption.weight(.semibold))
+                .appFont(.caption, weight: .semibold)
                 .secondaryText()
-            Text(q.question).font(.title3.weight(.bold))
+            Text(q.question).appFont(.title3, weight: .bold)
 
             ForEach(q.reponsesMelangees, id: \.self) { reponse in
                 Button { pick(reponse, q) } label: {
@@ -123,8 +123,8 @@ struct QuizView: View {
             if picked != nil {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(picked == q.bonneReponse ? "Bonne réponse · +10 XP" : "Pas tout à fait, elle revient demain en révision")
-                        .font(.headline)
-                    Text(q.explication).font(.subheadline).secondaryText()
+                        .appFont(.headline)
+                    Text(q.explication).appFont(.subheadline).secondaryText()
                 }
                 .padding(16)
                 .glassCard(cornerRadius: 18)
@@ -133,7 +133,7 @@ struct QuizView: View {
                     picked = nil
                     index += 1
                 }
-                .font(.headline)
+                .appFont(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
                 .buttonStyle(.plain)
@@ -152,7 +152,7 @@ struct QuizView: View {
             Button("Recommencer le quiz") {
                 index = 0; score = 0; picked = nil
             }
-            .font(.headline)
+            .appFont(.headline)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
             .buttonStyle(.plain)
@@ -185,7 +185,7 @@ struct FlashcardsView: View {
             } else {
                 let card = lesson.cards[index]
                 Text("Carte \(index + 1) sur \(lesson.cards.count)")
-                    .font(.caption.weight(.semibold))
+                    .appFont(.caption, weight: .semibold)
                     .secondaryText()
 
                 Button {
@@ -193,14 +193,14 @@ struct FlashcardsView: View {
                 } label: {
                     VStack(spacing: 12) {
                         Text(flipped ? "RÉPONSE" : "QUESTION")
-                            .font(.caption.weight(.bold))
+                            .appFont(.caption, weight: .bold)
                             .secondaryText()
                             .tracking(1.5)
                         Text(flipped ? card.verso : card.recto)
-                            .font(.title3.weight(.semibold))
+                            .appFont(.title3, weight: .semibold)
                             .multilineTextAlignment(.center)
                         Text(flipped ? "Touche pour revenir" : "Touche pour voir la réponse")
-                            .font(.caption)
+                            .appFont(.caption)
                             .secondaryText()
                     }
                     .frame(maxWidth: .infinity, minHeight: 240)
@@ -213,7 +213,7 @@ struct FlashcardsView: View {
 
                 HStack(spacing: 12) {
                     Button("À revoir") { mark(card, known: false) }
-                        .font(.headline)
+                        .appFont(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
                         .buttonStyle(.plain)
@@ -221,7 +221,7 @@ struct FlashcardsView: View {
                     Button(store.state.cardsKnown.contains(card.id) ? "Je sais ✓" : "Je sais") {
                         mark(card, known: true)
                     }
-                    .font(.headline)
+                    .appFont(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
                     .buttonStyle(.plain)

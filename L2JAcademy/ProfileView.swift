@@ -10,10 +10,10 @@ struct ProfileView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("L2J ACADEMY")
-                                .font(.caption.weight(.bold))
+                                .appFont(.caption, weight: .bold)
                                 .secondaryText()
                                 .tracking(1.5)
-                            Text("Profil").font(.largeTitle.weight(.bold))
+                            Text("Profil").appFont(.largeTitle, weight: .bold)
                         }
                         Spacer()
                         ThemeButton()
@@ -48,8 +48,8 @@ struct ProfileView: View {
 
     private func stat(_ value: String, _ label: String) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.title3.weight(.bold)).monospacedDigit()
-            Text(label).font(.caption).secondaryText()
+            Text(value).appFont(.title3, weight: .bold).monospacedDigit()
+            Text(label).appFont(.caption).secondaryText()
         }
         .frame(maxWidth: .infinity)
     }
@@ -58,20 +58,20 @@ struct ProfileView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("Niveau \(store.levelIndex + 1) · \(store.levelName)")
-                    .font(.headline)
+                    .appFont(.headline)
                 Spacer()
                 Text("\(store.state.xp) XP")
-                    .font(.subheadline).secondaryText().monospacedDigit()
+                    .appFont(.subheadline).secondaryText().monospacedDigit()
             }
             ProgressView(value: store.levelProgress).tint(.primary)
             if let next = store.nextLevel {
                 Text("\(next.xp - store.state.xp) XP avant le niveau \(store.levelIndex + 2) · \(next.nom)")
-                    .font(.caption).secondaryText()
+                    .appFont(.caption).secondaryText()
             } else {
-                Text("Niveau maximum.").font(.caption).secondaryText()
+                Text("Niveau maximum.").appFont(.caption).secondaryText()
             }
             Text("Meilleure série : \(store.state.bestStreak) jours · Questions réussies : \(store.state.questionsWon.count)")
-                .font(.caption).secondaryText()
+                .appFont(.caption).secondaryText()
         }
         .padding(16)
         .glassCard()
@@ -140,10 +140,10 @@ struct ProfileView: View {
     private var badgesCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("Badges").font(.headline)
+                Text("Badges").appFont(.headline)
                 Spacer()
                 Text("\(badges.filter(\.earned).count)/\(badges.count)")
-                    .font(.subheadline).secondaryText().monospacedDigit()
+                    .appFont(.subheadline).secondaryText().monospacedDigit()
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)],
                       spacing: 12) {
@@ -153,10 +153,10 @@ struct ProfileView: View {
                             .font(.system(size: 34))
                             .grayscale(badge.earned ? 0 : 1)
                         Text(badge.label)
-                            .font(.subheadline.weight(.semibold))
+                            .appFont(.subheadline, weight: .semibold)
                             .multilineTextAlignment(.center)
                         Text(badge.earned ? "Gagné ✓" : badge.condition)
-                            .font(.caption)
+                            .appFont(.caption)
                             .secondaryText()
                             .multilineTextAlignment(.center)
                     }
@@ -179,17 +179,17 @@ struct ProfileView: View {
 
     private var progressCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Progression par matière").font(.headline)
+            Text("Progression par matière").appFont(.headline)
             ForEach(Content.subjects) { subject in
                 HStack(spacing: 12) {
                     Text(subject.icone).font(.system(size: 24))
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(subject.nom).font(.subheadline.weight(.semibold))
+                        Text(subject.nom).appFont(.subheadline, weight: .semibold)
                         ProgressView(value: store.progress(of: subject)).tint(.primary)
                     }
                     Text("\(Int(store.progress(of: subject) * 100)) %")
-                        .font(.caption).secondaryText().monospacedDigit()
-                        .frame(width: 44, alignment: .trailing)
+                        .appFont(.caption).secondaryText().monospacedDigit()
+                        .frame(minWidth: 64, alignment: .trailing)
                 }
             }
         }
@@ -199,7 +199,7 @@ struct ProfileView: View {
 
     private var todayCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Aujourd'hui").font(.headline)
+            Text("Aujourd'hui").appFont(.headline)
             HStack {
                 Text("Défi du jour")
                 Spacer()
@@ -230,15 +230,15 @@ struct ProfileView: View {
             SettingsView()
         } label: {
             HStack(spacing: 14) {
-                Image(systemName: "gearshape.fill").font(.title3).frame(width: 34)
+                Image(systemName: "gearshape.fill").appFont(.title3).frame(width: 34)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Réglages").font(.headline)
+                    Text("Réglages").appFont(.headline)
                     Text("Apparence, notifications, accessibilité")
-                        .font(.subheadline).secondaryText()
+                        .appFont(.subheadline).secondaryText()
                 }
                 Spacer()
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.bold)).secondaryText()
+                    .appFont(.footnote, weight: .bold).secondaryText()
             }
             .padding(16)
             .glassCard(interactive: true)

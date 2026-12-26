@@ -10,13 +10,13 @@ struct DailyChallengeView: View {
             if let score = store.dailyScoreToday, !replay {
                 ScrollView {
                     VStack(spacing: 14) {
-                        Text("Défi du jour fait ✓").font(.title2.weight(.bold))
+                        Text("Défi du jour fait ✓").appFont(.title2, weight: .bold)
                         Text("\(score)/5").font(.system(size: 56, weight: .bold)).monospacedDigit()
                         Text("+25 XP déjà gagnés. Nouveau défi demain.")
                             .secondaryText()
                             .multilineTextAlignment(.center)
                         Button("Refaire pour m'entraîner (sans XP)") { replay = true }
-                            .font(.headline)
+                            .appFont(.headline)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 16)
                             .buttonStyle(.plain)
@@ -63,7 +63,7 @@ struct ReviewsView: View {
                     VStack(spacing: 14) {
                         Text(store.scheduledReviewsCount == 0
                              ? "Zéro erreur" : "Rien à réviser aujourd'hui")
-                            .font(.title2.weight(.bold))
+                            .appFont(.title2, weight: .bold)
                         Text(emptyText)
                             .secondaryText()
                             .multilineTextAlignment(.center)
@@ -77,22 +77,22 @@ struct ReviewsView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         Text("\(store.dueReviews.count) erreur\(store.dueReviews.count > 1 ? "s" : "") à réviser aujourd'hui")
-                            .font(.title3.weight(.bold))
+                            .appFont(.title3, weight: .bold)
                         Text("Répétition espacée : J+1, puis J+3, puis J+7. Après ça, l'erreur est effacée.")
-                            .font(.subheadline).secondaryText()
+                            .appFont(.subheadline).secondaryText()
                         ForEach(store.dueReviews) { context in
                             HStack(spacing: 12) {
                                 Text(context.subject.icone).font(.system(size: 26))
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(context.lesson.titre)
-                                        .font(.headline)
+                                        .appFont(.headline)
                                         .multilineTextAlignment(.leading)
                                     Text(context.question.question)
-                                        .font(.caption).secondaryText()
+                                        .appFont(.caption).secondaryText()
                                         .multilineTextAlignment(.leading)
                                     if let item = store.reviewItem(for: context.question) {
                                         Text("Étape J+\([1, 3, 7][min(item.stage, 2)]) · ratée \(item.count) fois")
-                                            .font(.caption2).secondaryText()
+                                            .appFont(.caption2).secondaryText()
                                     }
                                 }
                                 Spacer()
@@ -101,7 +101,7 @@ struct ReviewsView: View {
                             .glassCard(cornerRadius: 20)
                         }
                         Button("Commencer les révisions") { started = store.dueReviews }
-                            .font(.headline)
+                            .appFont(.headline)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 16)
                             .buttonStyle(.plain)
@@ -159,16 +159,16 @@ struct QuestionRunnerView: View {
     private func questionView(_ context: QuestionContext) -> some View {
         let q = context.question
         return VStack(alignment: .leading, spacing: 14) {
-            Text(title).font(.title2.weight(.bold))
-            Text(subtitle).font(.subheadline).secondaryText()
+            Text(title).appFont(.title2, weight: .bold)
+            Text(subtitle).appFont(.subheadline).secondaryText()
             ProgressView(value: Double(index + (picked == nil ? 0 : 1)),
                          total: Double(questions.count))
                 .tint(.primary)
             Text("\(context.subject.nom) · \(context.lesson.titre)")
-                .font(.caption.weight(.semibold)).secondaryText()
+                .appFont(.caption, weight: .semibold).secondaryText()
             Text("Question \(index + 1) sur \(questions.count)")
-                .font(.caption.weight(.semibold)).secondaryText()
-            Text(q.question).font(.title3.weight(.bold))
+                .appFont(.caption, weight: .semibold).secondaryText()
+            Text(q.question).appFont(.title3, weight: .bold)
 
             ForEach(q.reponsesMelangees, id: \.self) { reponse in
                 Button { pick(reponse, q) } label: {
@@ -194,8 +194,8 @@ struct QuestionRunnerView: View {
             if picked != nil {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(picked == q.bonneReponse ? "Bonne réponse" : "Pas tout à fait, elle revient demain")
-                        .font(.headline)
-                    Text(q.explication).font(.subheadline).secondaryText()
+                        .appFont(.headline)
+                    Text(q.explication).appFont(.subheadline).secondaryText()
                 }
                 .padding(16)
                 .glassCard(cornerRadius: 18)
@@ -209,7 +209,7 @@ struct QuestionRunnerView: View {
                         index += 1
                     }
                 }
-                .font(.headline)
+                .appFont(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
                 .buttonStyle(.plain)
@@ -227,7 +227,7 @@ struct QuestionRunnerView: View {
                 .multilineTextAlignment(.center)
             if store.dueReviews.count > 0 {
                 Text("Il te reste \(store.dueReviews.count) révision(s) pour aujourd'hui, dans Révisions.")
-                    .font(.caption).secondaryText()
+                    .appFont(.caption).secondaryText()
                     .multilineTextAlignment(.center)
             }
         }

@@ -16,12 +16,12 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("L2J ACADEMY")
-                        .font(.caption.weight(.bold))
+                        .appFont(.caption, weight: .bold)
                         .secondaryText()
                         .tracking(1.5)
-                    Text("Réglages").font(.largeTitle.weight(.bold))
+                    Text("Réglages").appFont(.largeTitle, weight: .bold)
                     Text("Apparence, notifications et accessibilité.")
-                        .font(.subheadline).secondaryText()
+                        .appFont(.subheadline).secondaryText()
                 }
 
                 appearanceCard
@@ -38,8 +38,8 @@ struct SettingsView: View {
     private var appearanceCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 10) {
-                Image(systemName: "circle.lefthalf.filled").font(.title3)
-                Text("Apparence").font(.headline)
+                Image(systemName: "circle.lefthalf.filled").appFont(.title3)
+                Text("Apparence").appFont(.headline)
             }
             Toggle("Mode clair", isOn: Binding(
                 get: { store.state.lightMode },
@@ -47,7 +47,7 @@ struct SettingsView: View {
             ))
             .tint(.primary)
             Text("Fond blanc au lieu du fond noir. Noir par défaut.")
-                .font(.caption).secondaryText()
+                .appFont(.caption).secondaryText()
             Divider()
             Toggle("Contraste élevé", isOn: Binding(
                 get: { store.state.highContrast },
@@ -55,7 +55,7 @@ struct SettingsView: View {
             ))
             .tint(.primary)
             Text("Texte plus gras et plus lisible partout.")
-                .font(.caption).secondaryText()
+                .appFont(.caption).secondaryText()
             Divider()
             Toggle("Texte plus grand", isOn: Binding(
                 get: { store.state.bigText },
@@ -63,7 +63,7 @@ struct SettingsView: View {
             ))
             .tint(.primary)
             Text("Augmente la taille du texte dans toute l'app.")
-                .font(.caption).secondaryText()
+                .appFont(.caption).secondaryText()
         }
         .padding(16)
         .glassCard()
@@ -72,8 +72,8 @@ struct SettingsView: View {
     private var notificationsCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 10) {
-                Image(systemName: "bell.badge.fill").font(.title3)
-                Text("Notifications").font(.headline)
+                Image(systemName: "bell.badge.fill").appFont(.title3)
+                Text("Notifications").appFont(.headline)
             }
             Toggle("Notifications", isOn: Binding(
                 get: { reminders.enabled },
@@ -92,7 +92,7 @@ struct SettingsView: View {
                 macTimeRow
                 #endif
                 Text("Chaque jour à cette heure, avec ta prochaine leçon.")
-                    .font(.caption).secondaryText()
+                    .appFont(.caption).secondaryText()
                 Divider()
                 Toggle("Protège ta série à 20 h 30", isOn: Binding(
                     get: { reminders.streakSaver },
@@ -100,7 +100,7 @@ struct SettingsView: View {
                 ))
                 .tint(.primary)
                 Text("Le rappel du soir saute tout seul les jours où tu as déjà révisé.")
-                    .font(.caption).secondaryText()
+                    .appFont(.caption).secondaryText()
                 Divider()
                 Toggle("Échéances (contrôle, IPSSI, Parcoursup…)", isOn: Binding(
                     get: { reminders.deadlines },
@@ -115,7 +115,7 @@ struct SettingsView: View {
                         "Notifications refusées : Réglages Système > Notifications > L2J Academy, puis autorise."
                         #endif
                     }())
-                        .font(.caption).secondaryText()
+                        .appFont(.caption).secondaryText()
                 }
             }
         }
@@ -138,7 +138,7 @@ struct SettingsView: View {
                 showTimePicker = true
             } label: {
                 Text(reminders.dailyTime, format: .dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits))
-                    .font(.body.weight(.semibold))
+                    .appFont(.body, weight: .semibold)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 6)
                     .background(Color.primary.opacity(0.12), in: Capsule())
@@ -168,7 +168,7 @@ struct SettingsView: View {
                     pickedHour = 18
                     pickedMinute = 0
                 }
-                .font(.body.weight(.semibold))
+                .appFont(.body, weight: .semibold)
                 .foregroundStyle(.white)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 12)
@@ -183,7 +183,7 @@ struct SettingsView: View {
                     showTimePicker = false
                 } label: {
                     Image(systemName: "checkmark")
-                        .font(.title3.weight(.bold))
+                        .appFont(.title3, weight: .bold)
                         .foregroundStyle(.white)
                         .frame(width: 52, height: 52)
                         .background(Color.blue, in: Circle())
@@ -203,11 +203,11 @@ struct SettingsView: View {
     private var dataCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 10) {
-                Image(systemName: "arrow.counterclockwise").font(.title3)
-                Text("Données").font(.headline)
+                Image(systemName: "arrow.counterclockwise").appFont(.title3)
+                Text("Données").appFont(.headline)
             }
             Text("XP, série, leçons, erreurs et défi repartent à zéro. Tes réglages restent.")
-                .font(.caption).secondaryText()
+                .appFont(.caption).secondaryText()
             Button(confirmReset ? "Touche encore pour tout remettre à zéro" : "Remettre la progression à zéro") {
                 if confirmReset {
                     store.reset()

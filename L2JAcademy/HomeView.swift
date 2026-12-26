@@ -56,13 +56,13 @@ struct HomeView: View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("L2J ACADEMY")
-                    .font(.caption.weight(.bold))
+                    .appFont(.caption, weight: .bold)
                     .secondaryText()
                     .tracking(1.5)
                 Text("Bonjour L2J")
-                    .font(.largeTitle.weight(.bold))
+                    .appFont(.largeTitle, weight: .bold)
                 Text("Réussir la Terminale Bac Pro")
-                    .font(.subheadline)
+                    .appFont(.subheadline)
                     .secondaryText()
             }
             Spacer()
@@ -84,9 +84,9 @@ struct HomeView: View {
         VStack(spacing: 2) {
             HStack(spacing: 6) {
                 Image(systemName: icon)
-                Text(value).font(.title2.weight(.bold)).monospacedDigit()
+                Text(value).appFont(.title2, weight: .bold).monospacedDigit()
             }
-            Text(label).font(.caption).secondaryText()
+            Text(label).appFont(.caption).secondaryText()
         }
         .frame(maxWidth: .infinity)
     }
@@ -99,18 +99,18 @@ struct HomeView: View {
                 Text(subject.icone).font(.system(size: 34))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Continuer à apprendre")
-                        .font(.caption.weight(.semibold))
+                        .appFont(.caption, weight: .semibold)
                         .secondaryText()
                     Text(lesson.titre)
-                        .font(.headline)
+                        .appFont(.headline)
                         .multilineTextAlignment(.leading)
                     Text(subject.nom)
-                        .font(.subheadline)
+                        .appFont(.subheadline)
                         .secondaryText()
                 }
                 Spacer()
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.bold))
+                    .appFont(.footnote, weight: .bold)
                     .secondaryText()
             }
             .padding(16)
@@ -143,7 +143,7 @@ struct HomeView: View {
 
     private var todayCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Aujourd'hui").font(.title3.weight(.bold))
+            Text("Aujourd'hui").appFont(.title3, weight: .bold)
             NavigationLink {
                 DailyChallengeView()
             } label: {
@@ -172,15 +172,15 @@ struct HomeView: View {
 
     private func todayRow(icon: String, title: String, subtitle: String) -> some View {
         HStack(spacing: 14) {
-            Image(systemName: icon).font(.title3).frame(width: 34)
+            Image(systemName: icon).appFont(.title3).frame(width: 34)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.headline).multilineTextAlignment(.leading)
-                Text(subtitle).font(.subheadline).secondaryText()
+                Text(title).appFont(.headline).multilineTextAlignment(.leading)
+                Text(subtitle).appFont(.subheadline).secondaryText()
                     .multilineTextAlignment(.leading)
             }
             Spacer()
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.bold)).secondaryText()
+                .appFont(.footnote, weight: .bold).secondaryText()
         }
         .padding(16)
         .glassCard(interactive: true)
@@ -189,10 +189,10 @@ struct HomeView: View {
     private var searchResults: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("Résultats").font(.title3.weight(.bold))
+                Text("Résultats").appFont(.title3, weight: .bold)
                 Spacer()
                 Text("\(filtered.count + lessonResults.count) résultat\(filtered.count + lessonResults.count > 1 ? "s" : "")")
-                    .font(.subheadline).secondaryText()
+                    .appFont(.subheadline).secondaryText()
             }
             if filtered.isEmpty && lessonResults.isEmpty {
                 Text("Rien trouvé. Essaie un autre mot.")
@@ -226,13 +226,13 @@ struct HomeView: View {
         HStack(spacing: 14) {
             Text(icon).font(.system(size: 30))
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.headline).multilineTextAlignment(.leading)
-                Text(subtitle).font(.caption).secondaryText()
+                Text(title).appFont(.headline).multilineTextAlignment(.leading)
+                Text(subtitle).appFont(.caption).secondaryText()
                     .multilineTextAlignment(.leading)
             }
             Spacer()
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.bold)).secondaryText()
+                .appFont(.footnote, weight: .bold).secondaryText()
         }
         .padding(16)
         .glassCard(cornerRadius: 20, interactive: true)
@@ -241,10 +241,10 @@ struct HomeView: View {
     private var subjectsGrid: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("Mes matières").font(.title3.weight(.bold))
+                Text("Mes matières").appFont(.title3, weight: .bold)
                 Spacer()
                 Text("\(Content.subjects.count) matières")
-                    .font(.subheadline).secondaryText()
+                    .appFont(.subheadline).secondaryText()
             }
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 14),
                                 GridItem(.flexible(), spacing: 14),
@@ -256,11 +256,11 @@ struct HomeView: View {
                         VStack(spacing: 8) {
                             Text(subject.icone).font(.system(size: 38))
                             Text(subject.nom)
-                                .font(.footnote.weight(.semibold))
+                                .appFont(.footnote, weight: .semibold)
                                 .multilineTextAlignment(.center)
-                                .lineLimit(2)
+                                .lineLimit(3)
                             Text("\(Int(store.progress(of: subject) * 100)) %")
-                                .font(.caption2)
+                                .appFont(.caption2)
                                 .secondaryText()
                                 .monospacedDigit()
                         }
