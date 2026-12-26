@@ -64,7 +64,7 @@ struct GlassCard: ViewModifier {
 /// Texte secondaire : gris normal, presque blanc/noir en contraste élevé.
 struct SecondaryText: ViewModifier {
     @Environment(\.highContrast) private var highContrast
-    func body(content: Content) -> some View {
+    func body(content: SecondaryText.Content) -> some View {
         content.foregroundStyle(highContrast ? Color.primary.opacity(0.95) : Color.secondary)
     }
 }
