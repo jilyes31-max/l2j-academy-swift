@@ -5,19 +5,23 @@ struct L2JAcademyApp: App {
     @StateObject private var store = ProgressStore()
     @Environment(\.scenePhase) private var scenePhase
 
+    private var rootView: some View {
+        ContentView()
+            .environmentObject(store)
+            .preferredColorScheme(store.state.lightMode ? .light : .dark)
+            .legibilityWeight(store.state.highContrast ? .bold : .regular)
+            .dynamicTypeSize(store.state.bigText ? .accessibility1 : .large)
+            .task { store.refreshReminders() }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { store.refreshReminders() }
+            }
+    }
+
+    #if os(macOS)
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environmentObject(store)
-                .preferredColorScheme(store.state.lightMode ? .light : .dark)
-                .legibilityWeight(store.state.highContrast ? .bold : .regular)
-                .dynamicTypeSize(store.state.bigText ? .accessibility1 : .large)
-                .task { store.refreshReminders() }
-                .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { store.refreshReminders() }
-                }
+            rootView
         }
-        #if os(macOS)
         .defaultSize(width: 1080, height: 760)
         .windowResizability(.contentMinSize)
 
@@ -27,6 +31,12 @@ struct L2JAcademyApp: App {
                 .preferredColorScheme(store.state.lightMode ? .light : .dark)
                 .frame(width: 560, height: 640)
         }
-        #endif
     }
+    #else
+    var body: some Scene {
+        WindowGroup {
+            rootView
+        }
+    }
+    #endif
 }
