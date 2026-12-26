@@ -22,6 +22,7 @@ struct ProfileView: View {
                     statsCard
                     levelCard
                     todayCard
+                    badgesCard
                     progressCard
                     settingsLink
                 }
@@ -71,6 +72,106 @@ struct ProfileView: View {
             }
             Text("Meilleure série : \(store.state.bestStreak) jours · Questions réussies : \(store.state.questionsWon.count)")
                 .font(.caption).foregroundStyle(.secondary)
+        }
+        .padding(16)
+        .glassCard()
+    }
+
+    // MARK: - Badges
+
+    private struct Badge: Identifiable {
+        let icon: String
+        let label: String
+        let condition: String
+        let earned: Bool
+        var id: String { label }
+    }
+
+    private var badges: [Badge] {
+        let state = store.state
+        let startedSubjects = Content.subjects.filter { subject in
+            subject.lecons.contains { state.lessonsDone.contains($0.id) }
+        }.count
+        let perfectQuiz = Content.subjects.contains { subject in
+            subject.lecons.contains { lesson in
+                !lesson.quiz.isEmpty
+                    && lesson.quiz.allSatisfy { state.questionsWon.contains($0.id) }
+            }
+        }
+        let masteredLessons = Content.subjects.reduce(0) { total, subject in
+            total + subject.lecons.filter { lesson in
+                state.lessonsDone.contains(lesson.id)
+                    && lesson.quiz.allSatisfy { state.questionsWon.contains($0.id) }
+                    && lesson.cards.allSatisfy { state.cardsKnown.contains($0.id) }
+            }.count
+        }
+        let subjectFinished = Content.subjects.contains { subject in
+            !subject.lecons.isEmpty
+                && subject.lecons.allSatisfy { state.lessonsDone.contains($0.id) }
+        }
+        return [
+            Badge(icon: "🌱", label: "Premier pas",
+                  condition: "Gagner tes premiers XP", earned: state.xp > 0),
+            Badge(icon: "🔥", label: "Série de 3 jours",
+                  condition: "Réviser 3 jours de suite", earned: state.bestStreak >= 3),
+            Badge(icon: "💯", label: "100 XP",
+                  condition: "Atteindre 100 XP", earned: state.xp >= 100),
+            Badge(icon: "🧭", label: "5 matières touchées",
+                  condition: "Commencer 5 matières", earned: startedSubjects >= 5),
+            Badge(icon: "🎯", label: "Quiz sans faute",
+                  condition: "Réussir tout un quiz", earned: perfectQuiz),
+            Badge(icon: "🏃", label: "10 leçons finies",
+                  condition: "Finir 10 leçons", earned: state.lessonsDone.count >= 10),
+            Badge(icon: "⚡", label: "Défi relevé",
+                  condition: "Finir un défi du jour", earned: !state.dailyScores.isEmpty),
+            Badge(icon: "👑", label: "Niveau 5",
+                  condition: "Atteindre le niveau 5", earned: store.levelIndex >= 4),
+            Badge(icon: "⭐", label: "5 leçons maîtrisées",
+                  condition: "Maîtriser 5 leçons", earned: masteredLessons >= 5),
+            Badge(icon: "🏆", label: "Matière terminée",
+                  condition: "Finir toutes les leçons d'une matière", earned: subjectFinished),
+            Badge(icon: "🧠", label: "25 révisions espacées",
+                  condition: "Réussir 25 révisions", earned: state.reviewsWon >= 25),
+            Badge(icon: "🚀", label: "500 XP",
+                  condition: "Atteindre 500 XP", earned: state.xp >= 500),
+        ]
+    }
+
+    private var badgesCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("Badges").font(.headline)
+                Spacer()
+                Text("\(badges.filter(\.earned).count)/\(badges.count)")
+                    .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)],
+                      spacing: 12) {
+                ForEach(badges) { badge in
+                    VStack(spacing: 6) {
+                        Text(badge.icon)
+                            .font(.system(size: 34))
+                            .grayscale(badge.earned ? 0 : 1)
+                        Text(badge.label)
+                            .font(.subheadline.weight(.semibold))
+                            .multilineTextAlignment(.center)
+                        Text(badge.earned ? "Gagné ✓" : badge.condition)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 112)
+                    .padding(10)
+                    .background(Color.primary.opacity(badge.earned ? 0.10 : 0.04),
+                                in: RoundedRectangle(cornerRadius: 18))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 18)
+                            .stroke(Color.primary.opacity(badge.earned ? 0.35 : 0.10),
+                                    lineWidth: 1)
+                    }
+                    .opacity(badge.earned ? 1 : 0.55)
+                }
+            }
         }
         .padding(16)
         .glassCard()
