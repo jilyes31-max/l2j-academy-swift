@@ -81,6 +81,7 @@ struct SettingsView: View {
                     get: { reminders.dailyTime },
                     set: { reminders.dailyTime = $0; store.refreshReminders() }
                 ), displayedComponents: .hourAndMinute)
+                .reminderTimePickerStyle()
                 Text("Chaque jour à cette heure, avec ta prochaine leçon.")
                     .font(.caption).foregroundStyle(.secondary)
                 Divider()
@@ -134,5 +135,20 @@ struct SettingsView: View {
         }
         .padding(16)
         .glassCard()
+    }
+}
+
+private extension View {
+    /// Roue heures/minutes Apple sur iPhone, sélecteur graphique Apple sur Mac.
+    @ViewBuilder
+    func reminderTimePickerStyle() -> some View {
+        #if os(iOS)
+        self.datePickerStyle(.wheel)
+            .labelsHidden()
+            .frame(maxWidth: .infinity)
+        #else
+        self.datePickerStyle(.graphical)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        #endif
     }
 }
