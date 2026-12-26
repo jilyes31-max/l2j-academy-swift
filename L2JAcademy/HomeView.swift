@@ -4,11 +4,26 @@ struct HomeView: View {
     @EnvironmentObject private var store: ProgressStore
     @State private var search = ""
 
+    private var query: String {
+        search.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     private var filtered: [Subject] {
-        guard !search.isEmpty else { return Content.subjects }
-        return Content.subjects.filter {
-            $0.nom.localizedCaseInsensitiveContains(search)
-                || $0.lecons.contains { $0.titre.localizedCaseInsensitiveContains(search) }
+        guard !query.isEmpty else { return Content.subjects }
+        return Content.subjects.filter { $0.nom.localizedCaseInsensitiveContains(query) }
+    }
+
+    /// Leçons qui correspondent à la recherche (titre, matière ou contenu).
+    private var lessonResults: [(subject: Subject, lesson: Lesson)] {
+        guard !query.isEmpty else { return [] }
+        return Content.subjects.flatMap { subject in
+            subject.lecons
+                .filter {
+                    $0.titre.localizedCaseInsensitiveContains(query)
+                        || subject.nom.localizedCaseInsensitiveContains(query)
+                        || $0.points.contains { $0.localizedCaseInsensitiveContains(query) }
+                }
+                .map { (subject: subject, lesson: $0) }
         }
     }
 
@@ -18,16 +33,21 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     header
                     statsCard
-                    if let next = store.nextLesson {
-                        continueCard(subject: next.subject, lesson: next.lesson)
+                    searchField
+                    if query.isEmpty {
+                        todayCard
+                        if let next = store.nextLesson {
+                            continueCard(subject: next.subject, lesson: next.lesson)
+                        }
+                        subjectsGrid
+                    } else {
+                        searchResults
                     }
-                    subjectsGrid
                 }
                 .padding(20)
             }
             .background(Color(.systemBackground))
             .navigationBarHidden(true)
-            .searchable(text: $search, prompt: "Rechercher une matière ou une leçon")
         }
     }
 
@@ -96,6 +116,125 @@ struct HomeView: View {
             .glassCard(interactive: true)
         }
         .buttonStyle(.plain)
+    }
+
+    private var searchField: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            TextField("Rechercher une matière ou une leçon", text: $search)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+            if !search.isEmpty {
+                Button {
+                    search = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Effacer la recherche")
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .glassCard(cornerRadius: 999)
+    }
+
+    private var todayCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Aujourd'hui").font(.title3.weight(.bold))
+            NavigationLink {
+                DailyChallengeView()
+            } label: {
+                todayRow(icon: "bolt.fill", title: "Défi du jour",
+                         subtitle: store.dailyDoneToday
+                            ? "Fait aujourd'hui ✓ · \(store.dailyScoreToday ?? 0)/5"
+                            : "5 questions · +25 XP")
+            }
+            .buttonStyle(.plain)
+            NavigationLink {
+                ReviewsView()
+            } label: {
+                todayRow(icon: "brain.head.profile", title: "Révisions du jour",
+                         subtitle: reviewsSubtitle)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private var reviewsSubtitle: String {
+        let due = store.dueReviews.count
+        if due > 0 { return "\(due) erreur\(due > 1 ? "s" : "") à réviser aujourd'hui (J+1/J+3/J+7)" }
+        if let next = store.nextReviewDay { return "Rien aujourd'hui · prochaine le \(next)" }
+        return "Aucune erreur, propre"
+    }
+
+    private func todayRow(icon: String, title: String, subtitle: String) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: icon).font(.title3).frame(width: 34)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline).multilineTextAlignment(.leading)
+                Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.leading)
+            }
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.bold)).foregroundStyle(.secondary)
+        }
+        .padding(16)
+        .glassCard(interactive: true)
+    }
+
+    private var searchResults: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("Résultats").font(.title3.weight(.bold))
+                Spacer()
+                Text("\(filtered.count + lessonResults.count) résultat\(filtered.count + lessonResults.count > 1 ? "s" : "")")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+            if filtered.isEmpty && lessonResults.isEmpty {
+                Text("Rien trouvé. Essaie un autre mot.")
+                    .foregroundStyle(.secondary)
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .glassCard()
+            }
+            ForEach(filtered) { subject in
+                NavigationLink {
+                    SubjectView(subject: subject)
+                } label: {
+                    resultRow(icon: subject.icone, title: subject.nom,
+                              subtitle: "Matière · \(subject.lecons.count) leçons · \(Int(store.progress(of: subject) * 100)) %")
+                }
+                .buttonStyle(.plain)
+            }
+            ForEach(lessonResults, id: \.lesson.id) { result in
+                NavigationLink {
+                    LessonView(subject: result.subject, lesson: result.lesson)
+                } label: {
+                    resultRow(icon: result.subject.icone, title: result.lesson.titre,
+                              subtitle: "Leçon · \(result.subject.nom) · \(result.lesson.quiz.count) questions · \(result.lesson.cards.count) flashcards")
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func resultRow(icon: String, title: String, subtitle: String) -> some View {
+        HStack(spacing: 14) {
+            Text(icon).font(.system(size: 30))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline).multilineTextAlignment(.leading)
+                Text(subtitle).font(.caption).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.leading)
+            }
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.bold)).foregroundStyle(.secondary)
+        }
+        .padding(16)
+        .glassCard(cornerRadius: 20, interactive: true)
     }
 
     private var subjectsGrid: some View {

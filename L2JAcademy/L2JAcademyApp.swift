@@ -10,6 +10,8 @@ struct L2JAcademyApp: App {
             ContentView()
                 .environmentObject(store)
                 .preferredColorScheme(store.state.lightMode ? .light : .dark)
+                .legibilityWeight(store.state.highContrast ? .bold : .regular)
+                .dynamicTypeSize(store.state.bigText ? .accessibility1 : .large)
                 .task { store.refreshReminders() }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active { store.refreshReminders() }

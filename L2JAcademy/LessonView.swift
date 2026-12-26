@@ -122,7 +122,7 @@ struct QuizView: View {
 
             if picked != nil {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(picked == q.bonneReponse ? "Bonne réponse · +10 XP" : "Pas tout à fait")
+                    Text(picked == q.bonneReponse ? "Bonne réponse · +10 XP" : "Pas tout à fait, elle revient demain en révision")
                         .font(.headline)
                     Text(q.explication).font(.subheadline).foregroundStyle(.secondary)
                 }
@@ -165,10 +165,10 @@ struct QuizView: View {
 
     private func pick(_ reponse: String, _ q: QuizQuestion) {
         picked = reponse
-        if reponse == q.bonneReponse {
-            score += 1
-            store.questionWon(q)
-        }
+        let correct = reponse == q.bonneReponse
+        if correct { score += 1 }
+        // Ratée : la question part en révision espacée (J+1, J+3, J+7).
+        store.answer(q, correct: correct)
     }
 }
 

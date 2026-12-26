@@ -2,8 +2,6 @@ import SwiftUI
 
 struct ProfileView: View {
     @EnvironmentObject private var store: ProgressStore
-    @ObservedObject private var reminders = ReminderManager.shared
-    @State private var confirmReset = false
 
     var body: some View {
         NavigationStack {
@@ -23,9 +21,9 @@ struct ProfileView: View {
 
                     statsCard
                     levelCard
+                    todayCard
                     progressCard
-                    remindersCard
-                    settingsCard
+                    settingsLink
                 }
                 .padding(20)
             }
@@ -97,68 +95,52 @@ struct ProfileView: View {
         .glassCard()
     }
 
-    private var remindersCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 10) {
-                Image(systemName: "bell.badge.fill").font(.title3)
-                Text("Rappels de révision").font(.headline)
+    private var todayCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Aujourd'hui").font(.headline)
+            HStack {
+                Text("Défi du jour")
+                Spacer()
+                Text(store.dailyDoneToday ? "Fait ✓ · \(store.dailyScoreToday ?? 0)/5" : "Pas encore · +25 XP")
+                    .foregroundStyle(.secondary)
             }
-            Toggle("Notifications", isOn: Binding(
-                get: { reminders.enabled },
-                set: { reminders.enabled = $0; store.refreshReminders() }
-            ))
-            .tint(.primary)
-            if reminders.enabled {
-                Divider()
-                DatePicker("Rappel quotidien", selection: Binding(
-                    get: { reminders.dailyTime },
-                    set: { reminders.dailyTime = $0; store.refreshReminders() }
-                ), displayedComponents: .hourAndMinute)
-                Divider()
-                Toggle("Protège ta série à 20 h 30", isOn: Binding(
-                    get: { reminders.streakSaver },
-                    set: { reminders.streakSaver = $0; store.refreshReminders() }
-                ))
-                .tint(.primary)
-                Divider()
-                Toggle("Échéances (contrôle, IPSSI, Parcoursup…)", isOn: Binding(
-                    get: { reminders.deadlines },
-                    set: { reminders.deadlines = $0; store.refreshReminders() }
-                ))
-                .tint(.primary)
-                if reminders.authorization == .denied {
-                    Text("Notifications refusées : Réglages iPhone > L2J Academy > Notifications, puis autorise.")
-                        .font(.caption).foregroundStyle(.secondary)
-                } else {
-                    Text("Le rappel du soir saute tout seul les jours où tu as déjà révisé.")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
+            Divider()
+            HStack {
+                Text("Révisions dues")
+                Spacer()
+                Text("\(store.dueReviews.count)")
+                    .foregroundStyle(.secondary).monospacedDigit()
+            }
+            Divider()
+            HStack {
+                Text("Révisions réussies")
+                Spacer()
+                Text("\(store.state.reviewsWon)")
+                    .foregroundStyle(.secondary).monospacedDigit()
             }
         }
         .padding(16)
         .glassCard()
     }
 
-    private var settingsCard: some View {
-        VStack(spacing: 14) {
-            Toggle("Mode clair", isOn: Binding(
-                get: { store.state.lightMode },
-                set: { store.setLightMode($0) }
-            ))
-            .tint(.primary)
-            Divider()
-            Button(confirmReset ? "Touche encore pour tout remettre à zéro" : "Remettre la progression à zéro") {
-                if confirmReset {
-                    store.reset()
-                    confirmReset = false
-                } else {
-                    confirmReset = true
+    private var settingsLink: some View {
+        NavigationLink {
+            SettingsView()
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "gearshape.fill").font(.title3).frame(width: 34)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Réglages").font(.headline)
+                    Text("Apparence, notifications, accessibilité")
+                        .font(.subheadline).foregroundStyle(.secondary)
                 }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.bold)).foregroundStyle(.secondary)
             }
-            .foregroundStyle(.primary)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .glassCard(interactive: true)
         }
-        .padding(16)
-        .glassCard()
+        .buttonStyle(.plain)
     }
 }

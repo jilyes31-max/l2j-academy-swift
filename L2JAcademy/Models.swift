@@ -48,8 +48,28 @@ struct StableRNG: RandomNumberGenerator {
     }
 }
 
+/// Question replacée dans sa matière et sa leçon, pour le défi et les révisions.
+struct QuestionContext: Identifiable, Hashable {
+    let subject: Subject
+    let lesson: Lesson
+    let question: QuizQuestion
+    var id: String { question.id }
+}
+
 enum Content {
     static let subjects: [Subject] = load()
+
+    static var allQuestions: [QuestionContext] {
+        subjects.flatMap { subject in
+            subject.lecons.flatMap { lesson in
+                lesson.quiz.map { QuestionContext(subject: subject, lesson: lesson, question: $0) }
+            }
+        }
+    }
+
+    static func questionContext(id: String) -> QuestionContext? {
+        allQuestions.first { $0.question.id == id }
+    }
 
     private static func load() -> [Subject] {
         guard let url = Bundle.main.url(forResource: "data", withExtension: "json"),
