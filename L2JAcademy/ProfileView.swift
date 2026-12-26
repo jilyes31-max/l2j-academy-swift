@@ -26,9 +26,10 @@ struct ProfileView: View {
                     settingsLink
                 }
                 .padding(20)
+                .macContentWidth()
             }
-            .background(Color(.systemBackground))
-            .navigationBarHidden(true)
+            .background(Color.appBackground)
+            .hiddenNavigationBar()
         }
     }
 

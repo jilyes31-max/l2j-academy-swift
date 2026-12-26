@@ -1,7 +1,8 @@
 # L2J Academy — SwiftUI natif
 
 Vraie app Apple en SwiftUI, pour L2J seul. Noir et blanc, fond noir par défaut,
-Liquid Glass natif iOS 26.
+Liquid Glass natif iOS/macOS 26. Même projet pour iPhone et Mac (app Mac native,
+pas simulateur ni version iPad).
 
 ## Contenu
 
@@ -19,15 +20,22 @@ Liquid Glass natif iOS 26.
 
 ## Liquid Glass
 
-`Glass.swift` utilise `glassEffect(.regular)` et `.interactive()` d'iOS 26
-quand le SDK et l'iOS le permettent. Sinon (iOS 17–25 ou Xcode plus ancien),
+`Glass.swift` utilise `glassEffect(.regular)` et `.interactive()` d'iOS/macOS 26
+quand le SDK et le système le permettent. Sinon (iOS 17–25, macOS 14–25 ou Xcode plus ancien),
 repli automatique en verre dépoli `.ultraThinMaterial`. Le garde-fou
 `#if compiler(>=6.2)` permet de compiler même sans le SDK iOS 26.
 
 ## Ouvrir dans Xcode
 
-Ouvrir `L2JAcademy.xcodeproj`, choisir un simulateur ou l'iPhone, Run.
-Cible iOS 17 minimum, identifiant `com.l2j.academy`.
+Ouvrir `L2JAcademy.xcodeproj`.
+
+- **iPhone** : destination ton iPhone (ou un simulateur), puis Play. iOS 17 minimum.
+- **Mac** : destination **My Mac**, puis Play. Vraie app macOS native
+  (macOS 14 minimum), fenêtre redimensionnable, Réglages aussi dans le menu
+  L2JAcademy > Réglages (⌘,). Notifications macOS comprises.
+
+Identifiant `com.l2j.academy` sur les deux. Progression séparée entre
+iPhone et Mac (UserDefaults local à chaque appareil).
 
 ## IPA sans Xcode (GitHub Actions)
 

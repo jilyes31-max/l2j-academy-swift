@@ -1,6 +1,9 @@
 import SwiftUI
+#if os(macOS)
+import AppKit
+#endif
 
-/// Liquid Glass natif iOS 26 (`glassEffect`) quand il est disponible,
+/// Liquid Glass natif iOS/macOS 26 (`glassEffect`) quand il est disponible,
 /// sinon verre dépoli classique (`.ultraThinMaterial`).
 /// Noir et blanc uniquement, aucune couleur.
 struct GlassCard: ViewModifier {
@@ -10,7 +13,7 @@ struct GlassCard: ViewModifier {
     @ViewBuilder
     func body(content: GlassCard.Content) -> some View {
         #if compiler(>=6.2)
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, macOS 26.0, *) {
             if interactive {
                 content.glassEffect(.regular.interactive(), in: .rect(cornerRadius: cornerRadius))
             } else {
@@ -58,5 +61,56 @@ struct ThemeButton: View {
         .buttonStyle(.plain)
         .glassCard(cornerRadius: 20, interactive: true)
         .accessibilityLabel(store.state.lightMode ? "Passer en mode sombre" : "Passer en mode clair")
+    }
+}
+
+/// Adaptations iPhone / Mac : fond système et barres de navigation.
+extension Color {
+    static var appBackground: Color {
+        #if os(iOS)
+        Color(.systemBackground)
+        #else
+        Color(nsColor: .windowBackgroundColor)
+        #endif
+    }
+}
+
+extension View {
+    @ViewBuilder
+    func inlineNavigationTitle() -> some View {
+        #if os(iOS)
+        navigationBarTitleDisplayMode(.inline)
+        #else
+        self
+        #endif
+    }
+
+    @ViewBuilder
+    func hiddenNavigationBar() -> some View {
+        #if os(iOS)
+        navigationBarHidden(true)
+        #else
+        self
+        #endif
+    }
+
+    @ViewBuilder
+    func noAutocapitalization() -> some View {
+        #if os(iOS)
+        textInputAutocapitalization(.never)
+        #else
+        self
+        #endif
+    }
+
+    /// Sur Mac, le contenu reste centré et lisible au lieu de s'étirer.
+    @ViewBuilder
+    func macContentWidth(_ width: CGFloat = 920) -> some View {
+        #if os(macOS)
+        frame(maxWidth: width)
+        .frame(maxWidth: .infinity)
+        #else
+        self
+        #endif
     }
 }

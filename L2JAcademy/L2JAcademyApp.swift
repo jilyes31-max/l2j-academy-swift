@@ -17,5 +17,16 @@ struct L2JAcademyApp: App {
                     if phase == .active { store.refreshReminders() }
                 }
         }
+        #if os(macOS)
+        .defaultSize(width: 1080, height: 760)
+        .windowResizability(.contentMinSize)
+
+        Settings {
+            SettingsView()
+                .environmentObject(store)
+                .preferredColorScheme(store.state.lightMode ? .light : .dark)
+                .frame(width: 560, height: 640)
+        }
+        #endif
     }
 }

@@ -49,8 +49,8 @@ struct SubjectView: View {
             }
             .padding(20)
         }
-        .background(Color(.systemBackground))
+        .background(Color.appBackground)
         .navigationTitle(subject.nom)
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
     }
 }

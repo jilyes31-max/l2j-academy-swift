@@ -45,9 +45,10 @@ struct HomeView: View {
                     }
                 }
                 .padding(20)
+                .macContentWidth()
             }
-            .background(Color(.systemBackground))
-            .navigationBarHidden(true)
+            .background(Color.appBackground)
+            .hiddenNavigationBar()
         }
     }
 
@@ -122,7 +123,7 @@ struct HomeView: View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
             TextField("Rechercher une matière ou une leçon", text: $search)
-                .textInputAutocapitalization(.never)
+                .noAutocapitalization()
                 .autocorrectionDisabled()
                 .submitLabel(.search)
             if !search.isEmpty {

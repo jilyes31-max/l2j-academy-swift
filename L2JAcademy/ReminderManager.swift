@@ -3,7 +3,7 @@ import SwiftUI
 import UserNotifications
 
 /// Rappels locaux de révision : quotidien réglable, protection de série le soir
-/// et échéances importantes. Aucun serveur, tout est programmé sur l'iPhone.
+/// et échéances importantes. Aucun serveur, tout est programmé sur l'appareil (iPhone ou Mac).
 @MainActor
 final class ReminderManager: NSObject, ObservableObject, UNUserNotificationCenterDelegate {
     static let shared = ReminderManager()
@@ -42,7 +42,7 @@ final class ReminderManager: NSObject, ObservableObject, UNUserNotificationCente
 
     private override init() {
         let defaults = UserDefaults.standard
-        // Activés par défaut : L2J a demandé des rappels, iOS demandera l'autorisation.
+        // Activés par défaut : L2J a demandé des rappels, le système demandera l'autorisation.
         enabled = defaults.object(forKey: Keys.enabled) == nil ? true : defaults.bool(forKey: Keys.enabled)
         streakSaver = defaults.object(forKey: Keys.streakSaver) == nil ? true : defaults.bool(forKey: Keys.streakSaver)
         deadlines = defaults.object(forKey: Keys.deadlines) == nil ? true : defaults.bool(forKey: Keys.deadlines)

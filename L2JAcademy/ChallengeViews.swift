@@ -38,9 +38,9 @@ struct DailyChallengeView: View {
                 }
             }
         }
-        .background(Color(.systemBackground))
+        .background(Color.appBackground)
         .navigationTitle("Défi du jour")
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
     }
 }
 
@@ -111,9 +111,9 @@ struct ReviewsView: View {
                 }
             }
         }
-        .background(Color(.systemBackground))
+        .background(Color.appBackground)
         .navigationTitle("Révisions")
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
     }
 
     private var emptyText: String {

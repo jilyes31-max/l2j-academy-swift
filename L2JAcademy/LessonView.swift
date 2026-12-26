@@ -25,9 +25,9 @@ struct LessonView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .padding(.top, 8)
-        .background(Color(.systemBackground))
+        .background(Color.appBackground)
         .navigationTitle(lesson.titre)
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
     }
 }
 

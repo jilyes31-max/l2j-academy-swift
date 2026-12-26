@@ -25,9 +25,9 @@ struct SettingsView: View {
             }
             .padding(20)
         }
-        .background(Color(.systemBackground))
+        .background(Color.appBackground)
         .navigationTitle("Réglages")
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
     }
 
     private var appearanceCard: some View {
@@ -98,7 +98,13 @@ struct SettingsView: View {
                 ))
                 .tint(.primary)
                 if reminders.authorization == .denied {
-                    Text("Notifications refusées : Réglages iPhone > L2J Academy > Notifications, puis autorise.")
+                    Text({
+                        #if os(iOS)
+                        "Notifications refusées : Réglages iPhone > L2J Academy > Notifications, puis autorise."
+                        #else
+                        "Notifications refusées : Réglages Système > Notifications > L2J Academy, puis autorise."
+                        #endif
+                    }())
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
